@@ -157,7 +157,15 @@ def check(data, fixed, index, month=None, register=None, prices=None, formulas=N
             if not math.isfinite(fee) or fee < 0: raise ValueError()
         except (ValueError, TypeError):
             issues.append('Ongeldig vast bedrag')
+        personal_index_ok = (
+            name == 'ENGIE Flow Gas' and index.get('schema_version') == 1
+            and index_ok and index_item.get('jaarprognose_gevalideerd') is True
+            and normalize(index_item.get('index', '')) == 'ZTPDAMHEREN'
+            and type(forward) in (int, float) and math.isfinite(forward)
+            and 0 < forward <= 1000
+        )
         result[name] = {
+            'persoonlijke_index_vrijgegeven': personal_index_ok,
             'rechtstreekse_energieprijs_gevalideerd': direct_ok,
             'geschatte_energieprijs_ct_per_kwh_incl_btw': direct_price if direct_ok and not issues else None,
             'berekeningsmethode': 'rechtstreekse_tariefkaartprijs' if direct_ok else 'indexformule',
