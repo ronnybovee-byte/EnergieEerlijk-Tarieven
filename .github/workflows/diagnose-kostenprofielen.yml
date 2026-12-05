@@ -1,0 +1,62 @@
+name: Diagnose kostenprofielen november december
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pdfplumber
+      - name: Vergelijk officiële tariefkaarten
+        run: |
+          python - <<'PY'
+          import datetime, difflib, hashlib, pathlib, traceback
+          import controle_alle_prijzen as c
+          import update_maandprijzen as u
+          out = pathlib.Path('diagnose-kosten')
+          out.mkdir(exist_ok=True)
+          fouten = []
+          for pid, (leverancier, contract) in c.PRODUCTEN.items():
+              rapport = [f'{pid} - {leverancier} - {contract}']
+              teksten = {}
+              for maand in (11, 12):
+                  label = f'2026-{maand:02d}'
+                  try:
+                      c.TARIEFMAAND = datetime.date(2026, maand, 1)
+                      c.TARIEFDATUM = f'1/{maand}/2026 00:00:00'
+                      inhoud = c.download_pdf(pid)
+                      paginas = c.pdf_tekst(inhoud)
+                      c.controleer_contract(paginas, pid)
+                      tekst = '\n\n<PAGINA>\n\n'.join(paginas)
+                      teksten[maand] = tekst
+                      (out / f'{pid}-{label}.txt').write_text(tekst, encoding='utf-8')
+                      (out / f'{pid}-{label}.pdf').write_bytes(inhoud)
+                      profiel = u.kostenprofiel(paginas, pid)
+                      rapport += [f'{label}: PDF SHA256 {hashlib.sha256(inhoud).hexdigest()}',
+                                  f'{label}: kostenprofiel {profiel}',
+                                  f'{label}: profiel goedgekeurd: {profiel in u.GOEDGEKEURDE_KOSTENPROFIELEN.get(pid, [])}',
+                                  f'{label}: prijzen {c.lees_prijzen(inhoud, paginas, pid)}']
+                  except Exception as exc:
+                      fouten.append(f'{pid} {label}: {exc}')
+                      rapport.append(traceback.format_exc())
+              if len(teksten) == 2:
+                  rapport.extend(difflib.unified_diff(teksten[11].splitlines(), teksten[12].splitlines(), fromfile='november', tofile='december', lineterm=''))
+              resultaat = '\n'.join(rapport) + '\n'
+              (out / f'{pid}-vergelijking.txt').write_text(resultaat, encoding='utf-8')
+              print('\n'.join(rapport[:9]))
+          (out / 'samenvatting.txt').write_text(f'Volledige vergelijkingen: {14-len(set(f.split()[0] for f in fouten))}/14\n'+'\n'.join(fouten), encoding='utf-8')
+          if fouten:
+              raise SystemExit('Onvolledige diagnose: zie artefact')
+          PY
+      - name: Diagnoserapport bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnose-kostenprofielen
+          path: diagnose-kosten/
+          if-no-files-found: error
