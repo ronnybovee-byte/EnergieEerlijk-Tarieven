@@ -77,11 +77,55 @@ def kostenprofiel(paginas, product_id):
 
 GOEDGEKEURDE_KOSTENPROFIELEN = {'15818': ['6d168fa2c3e0914a997ec8d970b282774e0e3cee7f48e1f82ffd322a4d896593'], '15824': ['a310afd3edfae0195d5e59d4feea2f357b2809160b211a9aa8825d417ae72eb7'], '10667': ['a920e1a1a1fde8b7eadafea2f91e973dd25e002d8de38dc21545970583da4ae6'], '12710': ['9553e546ac059f5700c3dadf3eaf808e2f30cfdaa697f4b501538bf8209ee892'], '17280': ['4e07239339486521fef49a2bda143fe2cf0513f33e3073054fdbb797c43863cc'], '18399': ['26b53d8cd63750a6b7d77f652230ea9d264eb480a13fdbc00bd1d63105b08d6a'], '10940': ['a49e7ed7d3956846df2a77d9f3bac1b8b33c2214277a1825de034406da1724fe'], '16065': ['98debac398a1943b8ad815e7cfea949bada85b88bcaf030af993d6dccdbed228'], '16083': ['44c6d3a0ffb6b7e9a44dc054704b08819b9f4ebb32472fe81cc02c9b6c39ed52'], '17100': ['42a35a4bbcb640a3e15bb1fd68be25404f0aa215c7bad70483f651ff2613966b'], '13419': ['7ed6a6ae2b313aff4dea5fff61512094f1f3748a7fdc0243462fb419c6b42aa9'], '18582': ['d16e5be619e779ab3e9473c49c8bcb786b558fa6896e50033218c55bc83e1eab'], '18405': ['d1d6eed6330cd997c6c58100be0a62e4f0005119ca0ac00a0cb298f3f50c11fc'], '17211': ['cf6d9f4dc8c2dffcce4d1d44544cb7cc2c73becbcd3748b46766340faf7cff32']}
 
+import re,hashlib
+M=r'(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) 20\d{2}'
+N=r'\d+[,.]\d+'
+def normaliseer_kosten(pages,pid):
+ out=[]
+ for page in pages:
+  lines=[]
+  for l in page.casefold().splitlines():
+   l=' '.join(l.split())
+   if not l: continue
+   l=re.sub(M,'<maand>',l)
+   l=re.sub(r'(?<=contract tussen )\d{2}/\d{2}/20\d{2} en \d{2}/\d{2}/20\d{2}','<periode>',l)
+   l=re.sub(r'^(tariefkaart )20\d{2}-\d{2}$',r'\1<maand>',l)
+   l=re.sub(r'^(de tariefkaart is geldig van )\d{2}/\d{2}/20\d{2} tot en met \d{2}/\d{2}/20\d{2}$',r'\1<periode>',l)
+   if re.fullmatch(r'(?:vaste vergoeding(?: \(€/jaar\)(?:\s*\(\d+\))?|\(1\))|abonnement \(€/jaar\)|enkelvoudige meter|tweevoudige meter - (?:piekuren|daluren)|uitsluitend nachtmeter|(?:maandelijkse )?afname(?:\(2\))?|(?:prijzen )?injectie(?:\(2\)|\(3\))?|bijdrage groene stroom \(c€/kwh\)|bijdrage warmtekrachtkoppeling \(c€/kwh\)) (?:'+N+r'|-)(?: (?:'+N+r'|-))*',l): l=re.sub(N,'<prijs>',l)
+   l=re.sub(r'^(verbruik (?:enkelvoudig|dag|nacht|exclusief nacht) \(c€/kwh\) |optie "solar" \(c€/kwh\) \(1\) )'+N,r'\1<prijs>',l)
+   l=re.sub(r'(\(20\d{2}-\d{2} = )'+N,r'(<maand> = <index>',l)
+   l=re.sub(r'(verbruik tussen [\d.]+ en [\d.]+ kwh )'+N,r'\1<accijns>',l)
+   l=l.replace('https://www.energyknights.be/par/priceparameters','https://www.energyknights.be/priceparameters')
+   l=re.sub(r'(cashback \(2\) na 1 jaar )'+N+r' €',r'\1<korting> €',l)
+   l=re.sub(r'(eenmalige cashback van €)'+N,r'\1<korting>',l)
+   l=re.sub(r'(epex (?:rlp|spp) m \* )'+N+r'\s*[+–-]\s*'+N,r'\1<formule>',l)
+   l=re.sub(r'^(jaarschatting energieprijs \(c€/kwh\)2? )((?:'+N+r' ){3}'+N+r')$',r'\1<prijzen>',l)
+   l=re.sub(r'^(geleverd .*?\+ wkk )((?:'+N+r' ){3}'+N+r') ',r'\1<prijzen> ',l)
+   l=re.sub(r'^(tarief geïnjecteerde )((?:'+N+r' ){2}'+N+r') - ',r'\1<prijzen> - ',l)
+   if re.fullmatch(r'(?:'+N+r' ){3}-',l): l='<injectieprijzen> -'
+   lines.append(l)
+  s=' '.join(lines)
+  s=re.sub(r'(epex (?:rlp|spp) m \* )'+N+r'\s*[+–-]\s*'+N,r'\1<formule>',s)
+  s=re.sub(r'((?:epexd am|epexdam|endex101|belpex)\s*=\s*)'+N+r' €/mwh',r'\1<index> €/mwh',s)
+  s=re.sub(r'(parameter (?:epexdam|endex101) bedraagt )'+N,r'\1<index>',s)
+  s=re.sub(r'(waarde van epexdam \(<maand>\s*:\s*)'+N,r'\1<index>',s)
+  s=re.sub(r'((?:tweevoudig (?:piekuren|daluren)|enkelvoudig|uitsluitend nacht) = )-?'+N+r' \+ \('+N+r' x (epexdam|endex101)\)',r'\1<formule> \2',s)
+  s=re.sub(r'(deze bedroeg |de geschatte jaarprijs bedraagt |voor afname en |afname en )'+N+r' c€/kwh',r'\1<index> c€/kwh',s)
+  out.append(s)
+ return '\n<PAGINA>\n'.join(out)
+
+
+# Beoordeelde november- en decemberstructuren; onbekende wijzigingen blokkeren.
+GOEDGEKEURDE_KOSTENPROFIELEN_V2 = {'18582': ['08b79e5bbc00e9aa84e82f1c354fc0c1e6450f3f9c1eff35a19d45986f8a0f95'], '18399': ['a00bbff7fbf546bac28c0e059cb08b71008c321ff229ff3cbb035f444b801d0a'], '15818': ['26f7514c6c8e28aa5d6b394c8310778a733457274ed02269ea9a5903c0eb5b59', 'a486929d53920c4f8c0e1cde6e805c6c38b33570d8eabadffc4bc7821a4a4b21'], '17100': ['8749b726edd1b826b38c22dc38f865cd96cca9b8c2e3131d3cdbaa00fe92b930', 'c4aacca33d874ab93eaaf0cee3350d56a7a6b33775afaa379abf3572c7f8bfd2'], '16065': ['2f9e817c95f0c85679989b6d90d21928d29d5af731b12edc28918f06bce385b1'], '16083': ['d4c3ba5a2ea29e8089d757a01cf6d752f50ade6aadd4b6b7f2a753bb90769889'], '15824': ['1d2291660754e68fe00cd20620b69d80ba76e5945055697c256e84c85772a2a5', 'b2048681fc00a4b3d6b95e738c516e39cf6a2f942cd6e1704fcef7498bb2a5fd'], '10667': ['86e5cdee3f4dbd270f7d0e8d306fea11e954e4ce186317acc5250a0a28f4d010', 'd66ae2a6a89b3e5cfcb61fc12710bd09cb8793ce7cd59456692e861b72a69fd6'], '10940': ['158ccd9ed459f210f564c08916ca18d10a65959cf009351bc7a4b37dc787c610'], '13419': ['57653baaf921cfa2c1610664c300a69e883d3ddc6aeddafd006c208685381082', 'b470c9678b0147f627a5ffdfa4e060336923fee3ed7330d3b9aaedd39fedf137'], '12710': ['45ff60f0fda3166102194b07b50c505bae368c81d5efc8c12711603423dfdb59'], '18405': ['78ebda3b145244dcb7704074c088872af8167c5c280dfde50a1fc9a92de2e734'], '17211': ['5cab1e6679da60d64891218dd028978aef675c79b224d904d791de89dfe0ea1a'], '17280': ['dadcbeaf79f43fcf2489a18b358c644541f705c21b134f8befc9cf1689f87a13']}
+
 def overige_kosten(product_id, maand, inhoud, paginas=None):
-    profiel = kostenprofiel(paginas if paginas is not None else pdf_tekst(inhoud), product_id)
-    if profiel and profiel in GOEDGEKEURDE_KOSTENPROFIELEN.get(product_id, []):
+    paginas = paginas if paginas is not None else pdf_tekst(inhoud)
+    if not paginas or any(not p.strip() for p in paginas):
+        return "", "nee"
+    profiel = hashlib.sha256(normaliseer_kosten(paginas, product_id).encode()).hexdigest()
+    if profiel in GOEDGEKEURDE_KOSTENPROFIELEN_V2.get(product_id, []):
         return "0.00", "ja"
-    print(f"Kostenvoorwaarden of documentstructuur gewijzigd: {product_id}; beoordeling nodig")
+    print(f"Kostenvoorwaarden of documentstructuur gewijzigd: {product_id}; beoordeling nodig ({profiel})")
     return "", "nee"
 
 
