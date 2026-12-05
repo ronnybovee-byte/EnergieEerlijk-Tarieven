@@ -3,8 +3,6 @@ name: Controle maandprijzen (test)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 7 6 * *'
 
 permissions:
   contents: read
@@ -22,3 +20,4 @@ jobs:
 
       - name: Controleer prijzen van alle 14 contracten
         run: python3 controle_alle_prijzen.py
+
