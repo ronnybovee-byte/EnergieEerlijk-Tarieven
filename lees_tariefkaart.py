@@ -16,7 +16,7 @@ MAANDNAMEN = (
 def verwachte_tariefmaand(tariefmaand=None):
     """Geef de verwachte maandnaam en het jaartal terug."""
     if tariefmaand is None:
-        tariefmaand = date(2026, 11, 1)
+        tariefmaand = date.today().replace(day=1)
 
     return MAANDNAMEN[tariefmaand.month - 1], tariefmaand.year
 
