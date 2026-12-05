@@ -2,8 +2,10 @@
 name: Controle tariefkaarten
 
 on:
-  schedule:
-    - cron: '15 7 5 * *'
+  workflow_run:
+    workflows: ["Maandprijzen automatisch bijwerken"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,11 +13,14 @@ permissions:
 
 jobs:
   controle:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
 
     steps:
       - name: Haal repositorybestanden op
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Installeer PDF-uitlezer
         run: python3 -m pip install pdfplumber
@@ -25,11 +30,13 @@ jobs:
           python3 - <<'PY'
           import urllib.parse
           import urllib.request
+          from datetime import datetime, timezone
 
+          nu = datetime.now(timezone.utc)
           basis = "https://www.vtest.be/Profile/DownloadTariffCard"
           url = basis + "?" + urllib.parse.urlencode({
               "productId": "18582",
-              "signUpDate": "1/11/2026 00:00:00",
+              "signUpDate": f"1/{nu.month}/{nu.year} 00:00:00",
           })
 
           request = urllib.request.Request(
