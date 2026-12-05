@@ -5,12 +5,12 @@
   "voor_android_app": false,
   "geschikt_voor_automatische_jaarprijs": false,
   "jaarprognose_gevalideerd": true,
-  "bron_url": "https://www.luminus.be/api-next/download/?fileId=file-e4aef677dbb655712c005c2be43bd4767dff0338-pdf&openFile=true",
+  "bron_url": "https://www.luminus.be/api-next/download/?fileId=file-efb53fb5b8fb8ec2755d833c3f1eab46174850fa-pdf&openFile=true",
   "index": "TTF DAH M",
-  "tariefmaand": "2026-11",
-  "historische_indexmaand": "2026-10",
-  "historische_waarde_eur_per_mwh": 86.104,
-  "geschatte_jaarparameter_eur_per_mwh": 89.218,
+  "tariefmaand": "2026-12",
+  "historische_indexmaand": "2026-11",
+  "historische_waarde_eur_per_mwh": 88.933,
+  "geschatte_jaarparameter_eur_per_mwh": 78.683,
   "bronbewijs_consistent": true,
   "actueel_voor_huidige_maand": true
 }

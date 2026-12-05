@@ -1,20 +1,37 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2026-11-30T20:46:16.534195+00:00",
+  "gegenereerd_op_utc": "2026-12-05T14:20:13.884353+00:00",
   "bron": "gas_archiefformules_vergelijking.json",
   "status": "INDEX_BEWIJS_GEEN_PRIJSVALIDATIE",
   "voor_android_app": false,
   "waarschuwing": "Indexregels zijn bronbewijs; niet automatisch bruikbaar voor jaarprijs of Android.",
   "contracten": {
     "Ecofix Flexy Online": {
-      "tariefmaand": "2026-11",
+      "tariefmaand": "2026-12",
       "status": "INDEX_NIET_GEVONDEN",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
       "index_bronregels": [],
-      "waarde_bronregels": [],
-      "geschatte_energieprijs_ct_per_kwh_incl_btw": 9.78,
-      "pdf_sha256": "dff71fecec519c27bf6c74164133d8567be4e7ed0de4630f9e039d2d8b3fdc1d",
+      "waarde_bronregels": [
+        {
+          "pagina": 2,
+          "regel": 1,
+          "tekst": "December 2026 (0,1010*TTF-RLP-M) + 0,2200 c€/kWh",
+          "getallen_met_eenheid": [
+            "0,2200 c€/kWh"
+          ]
+        },
+        {
+          "pagina": 2,
+          "regel": 2,
+          "tekst": "December 2026 (0,1010*TTF-RLP-M) + 0,2200 c€/kWh",
+          "getallen_met_eenheid": [
+            "0,2200 c€/kWh"
+          ]
+        }
+      ],
+      "geschatte_energieprijs_ct_per_kwh_incl_btw": 8.65,
+      "pdf_sha256": "bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd",
       "formule_uit_archief": {
         "index": "TTF-RLP-M",
         "factor": 0.101,
@@ -23,16 +40,40 @@
       "reden": "Maandwaarde, jaarparameter, eenheden en definitie afzonderlijk controleren; geen automatische goedkeuring"
     },
     "TotalEnergies myEssential Variabel Gas": {
-      "tariefmaand": "2026-11",
-      "status": "NIET_GEVERIFIEERD",
+      "tariefmaand": "2026-12",
+      "status": "INDEX_NIET_GEVONDEN",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
       "index_bronregels": [],
-      "waarde_bronregels": [],
-      "reden": "formule_niet_goedgekeurd"
+      "waarde_bronregels": [
+        {
+          "pagina": 2,
+          "regel": 37,
+          "tekst": "Fluvius Zenne-Dijle 2,60 1,02 0,64 18,40 97,72 660,64 0,17 18,92 0,00 Federale bijdrage 4 c€/kWh Verbruik tussen 0 & 12.000 kWh 1,09 > 12.000 kWh 1,18 Het aanbod TotalEnergies myEssential Variabel is onderworpen aan de bijzondere voorwaarden van het product myEssential Variabel",
+          "getallen_met_eenheid": [
+            "4 c€/kWh"
+          ]
+        },
+        {
+          "pagina": 2,
+          "regel": 38,
+          "tekst": "Federale bijdrage 4 c€/kWh Verbruik tussen 0 & 12.000 kWh 1,09 > 12.000 kWh 1,18 Het aanbod TotalEnergies myEssential Variabel is onderworpen aan de bijzondere voorwaarden van het product myEssential Variabel (https://totalenergies.be/nl/files/CGV-myEssential.pdf) en aan algemene voorwaarden van TotalEnergies. Als de contractvoorwaarden van",
+          "getallen_met_eenheid": [
+            "4 c€/kWh"
+          ]
+        }
+      ],
+      "geschatte_energieprijs_ct_per_kwh_incl_btw": 9.01,
+      "pdf_sha256": "1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a",
+      "formule_uit_archief": {
+        "index": "TTF_M_RLP",
+        "factor": 0.101,
+        "toeslag": 0.564
+      },
+      "reden": "Maandwaarde, jaarparameter, eenheden en definitie afzonderlijk controleren; geen automatische goedkeuring"
     },
     "Luminus BasicFlex Online Gas": {
-      "tariefmaand": "2026-11",
+      "tariefmaand": "2026-12",
       "status": "BRONREGELS_GEVONDEN_HANDMATIGE_CONTROLE",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -40,12 +81,12 @@
         {
           "pagina": 2,
           "regel": 4,
-          "tekst": "verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze"
+          "tekst": "verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze"
         },
         {
           "pagina": 2,
           "regel": 5,
-          "tekst": "Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele wijzigingen van deze elementen worden volledig aangerekend"
+          "tekst": "Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele wijzigingen van deze elementen worden volledig aangerekend"
         },
         {
           "pagina": 2,
@@ -62,45 +103,45 @@
         {
           "pagina": 2,
           "regel": 2,
-          "tekst": "INFORMATIE OVER UW TARIEF: De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen,",
+          "tekst": "INFORMATIE OVER UW TARIEF: De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen,",
           "getallen_met_eenheid": [
-            "86,104 €/MWh"
+            "88,933 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 3,
-          "tekst": "INFORMATIE OVER UW TARIEF: De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en ",
+          "tekst": "INFORMATIE OVER UW TARIEF: De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en",
           "getallen_met_eenheid": [
-            "86,104 €/MWh"
+            "88,933 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 4,
-          "tekst": "De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest rec",
+          "tekst": "De vermelde prijzen en eventuele promoties zijn incl. 6 % btw. Indien het geldende btw-tarief levering door Luminus voor gas. De vaste vergoeding wordt aangerekend op de afrekenings- of verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest re",
           "getallen_met_eenheid": [
-            "86,104 €/MWh"
+            "88,933 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 5,
-          "tekst": "verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele w",
+          "tekst": "verandert gedurende de looptijd van uw contract, dan wijzigen ook de prijzen en promoties. slotfactuur. De hierboven vermelde kosten voor het gebruik van de netten zijn de kosten die zijn Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele ",
           "getallen_met_eenheid": [
-            "86,104 €/MWh"
+            "88,933 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 6,
-          "tekst": "Index (excl. BTW): TTF DAH M = 86,104 €/MWh (indexwaarde van oktober 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele wijzigingen van deze elementen worden volledig aangerekend is gebaseerd op het rekenkundig gemiddelde van de dagelijkse quoteringen Bid en Offer TTF Day tegen de kostprijs. Ahead (voor De i",
+          "tekst": "Index (excl. BTW): TTF DAH M = 88,933 €/MWh (indexwaarde van november 2026) goedgekeurd door de regulator (Vlaamse Nutsregulator) en de waarden van de taksen, heffingen, Tariefformule energiekost (excl. BTW): 0,1001 x TTF DAH M + 0,5279 bijdragen en toeslagen zijn de meest recent gekende waarden op het moment van creatie van deze Vermelde bedragen zijn afgerond. Uw tarief wordt maandelijks geïndexeerd. De indexatieparameter bijzondere voorwaarden. Eventuele wijzigingen van deze elementen worden volledig aangerekend is gebaseerd op het rekenkundig gemiddelde van de dagelijkse quoteringen Bid en Offer TTF Day tegen de kostprijs. Ahead (voor De ",
           "getallen_met_eenheid": [
-            "86,104 €/MWh"
+            "88,933 €/MWh"
           ]
         }
       ],
-      "pdf_sha256": "d1105da725c750ad6570110124ad0eab588d12f27706107efadf84453d467b65",
+      "pdf_sha256": "74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf",
       "formule_uit_archief": {
         "index": "TTFDAHM",
         "factor": 0.1001,
@@ -109,7 +150,7 @@
       "reden": "Maandwaarde, jaarparameter, eenheden en definitie afzonderlijk controleren; geen automatische goedkeuring"
     },
     "ENGIE Flow Gas": {
-      "tariefmaand": "2026-11",
+      "tariefmaand": "2026-12",
       "status": "BRONREGELS_GEVONDEN_HANDMATIGE_CONTROLE",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -127,7 +168,7 @@
         {
           "pagina": 2,
           "regel": 28,
-          "tekst": "weergegeven prijzen worden berekend op basis van de laatst gekende waarde van ZTPDAM (Heren) (Oktober 2026: 85,7770 (9) De btw kan aangepast worden in functie van wettelijke wijzigingen."
+          "tekst": "weergegeven prijzen worden berekend op basis van de laatst gekende waarde van ZTPDAM (Heren) (November 2026: 89,4270 (9) De btw kan aangepast worden in functie van wettelijke wijzigingen."
         },
         {
           "pagina": 2,
@@ -137,59 +178,59 @@
         {
           "pagina": 2,
           "regel": 33,
-          "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 89,2144 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar)."
+          "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar)."
         },
         {
           "pagina": 2,
           "regel": 42,
-          "tekst": "Kosten voor herinneringen (eerste 3 gratis) 7,50 € Afname: 1,0095 + (0,1020 x ZTPDAM (Heren))"
+          "tekst": "Kosten voor herinneringen (eerste 3 gratis) 7,50 € Afname: 1,0535 + (0,1020 x ZTPDAM (Heren))"
         }
       ],
       "waarde_bronregels": [
         {
           "pagina": 2,
           "regel": 32,
-          "tekst": "€/MWh). De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 89,2144 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar).",
+          "tekst": "€/MWh). De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar).",
           "getallen_met_eenheid": [
-            "89,2144 €/MWh"
+            "78,6723 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 33,
-          "tekst": "De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 89,2144 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie:",
+          "tekst": "De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie:",
           "getallen_met_eenheid": [
-            "89,2144 €/MWh"
+            "78,6723 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 34,
-          "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 89,2144 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ",
+          "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ",
           "getallen_met_eenheid": [
-            "89,2144 €/MWh"
+            "78,6723 €/MWh"
           ]
         },
         {
           "pagina": 2,
           "regel": 35,
-          "tekst": "De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 89,2144 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ ieprijzen-en-facturen/waaruit-bestaat-de-energieprijs-voor-elektricite",
+          "tekst": "De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ ieprijzen-en-facturen/waaruit-bestaat-de-energieprijs-voor-elektricite",
           "getallen_met_eenheid": [
-            "89,2144 €/MWh"
+            "78,6723 €/MWh"
           ]
         }
       ],
-      "geschatte_jaarparameter_eur_per_mwh": 89.2144,
-      "pdf_sha256": "dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1",
+      "geschatte_jaarparameter_eur_per_mwh": 78.6723,
+      "pdf_sha256": "e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
       "formule_uit_archief": {
         "index": "ZTPDAM(HEREN)",
         "factor": 0.102,
-        "toeslag": 1.0095
+        "toeslag": 1.0535
       },
       "reden": "Maandwaarde, jaarparameter, eenheden en definitie afzonderlijk controleren; geen automatische goedkeuring"
     },
     "OCTA+ Boost Flex Gas": {
-      "tariefmaand": "2026-11",
+      "tariefmaand": "2026-12",
       "status": "BRONREGELS_GEVONDEN_HANDMATIGE_CONTROLE",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -225,7 +266,7 @@
         {
           "pagina": 3,
           "regel": 8,
-          "tekst": "doel de verwachte gemiddelde prijzen voor de komende 12 maanden te weerspiegelen. Mocht een parameterwaarde zijn uitgedrukt in EUR/MWh, volstaat het om de waarde te delen door 10 voor de toepassing van de prijsindexatieformule in cEUR/kWh. Bijvoorbeeld, een waarde van 100 EUR/MWh is gelijk aan 10 cEUR/kWh. De vermelde prijzen zijn geldig voor aansluitingspunten die aangesloten zijn op het laagspanningsnet en die beschikken over een jaarlijks of maandelijks gelezen meter. Ze zijn geldig voor elk getekend contract tussen 01/11/2026 en 30/11/2026.",
+          "tekst": "doel de verwachte gemiddelde prijzen voor de komende 12 maanden te weerspiegelen. Mocht een parameterwaarde zijn uitgedrukt in EUR/MWh, volstaat het om de waarde te delen door 10 voor de toepassing van de prijsindexatieformule in cEUR/kWh. Bijvoorbeeld, een waarde van 100 EUR/MWh is gelijk aan 10 cEUR/kWh. De vermelde prijzen zijn geldig voor aansluitingspunten die aangesloten zijn op het laagspanningsnet en die beschikken over een jaarlijks of maandelijks gelezen meter. Ze zijn geldig voor elk getekend contract tussen 01/12/2026 en 31/12/2026.",
           "getallen_met_eenheid": [
             "100 EUR/MWh"
           ]
@@ -233,13 +274,13 @@
         {
           "pagina": 3,
           "regel": 9,
-          "tekst": "EUR/MWh, volstaat het om de waarde te delen door 10 voor de toepassing van de prijsindexatieformule in cEUR/kWh. Bijvoorbeeld, een waarde van 100 EUR/MWh is gelijk aan 10 cEUR/kWh. De vermelde prijzen zijn geldig voor aansluitingspunten die aangesloten zijn op het laagspanningsnet en die beschikken over een jaarlijks of maandelijks gelezen meter. Ze zijn geldig voor elk getekend contract tussen 01/11/2026 en 30/11/2026. De vaste vergoeding wordt gefactureerd op basis van het aantal dagen energielevering, behalve als het contract eindigt binnen de 6 maanden die",
+          "tekst": "EUR/MWh, volstaat het om de waarde te delen door 10 voor de toepassing van de prijsindexatieformule in cEUR/kWh. Bijvoorbeeld, een waarde van 100 EUR/MWh is gelijk aan 10 cEUR/kWh. De vermelde prijzen zijn geldig voor aansluitingspunten die aangesloten zijn op het laagspanningsnet en die beschikken over een jaarlijks of maandelijks gelezen meter. Ze zijn geldig voor elk getekend contract tussen 01/12/2026 en 31/12/2026. De vaste vergoeding wordt gefactureerd op basis van het aantal dagen energielevering, behalve als het contract eindigt binnen de 6 maanden die",
           "getallen_met_eenheid": [
             "100 EUR/MWh"
           ]
         }
       ],
-      "pdf_sha256": "432590afb3a59d20b4f0050ce67166b7b576aed062da530bcb838a4e49b1e9b0",
+      "pdf_sha256": "928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9",
       "formule_uit_archief": {
         "index": "ZTPRLPM",
         "factor": 1.02,

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2026-11-30T20:46:32.257027+00:00",
-  "status": "GECOMBINEERDE_BRONGEGEVENS_GEEN_JAARPRIJSVALIDATIE",
+  "gegenereerd_op_utc": "2026-12-05T14:20:32.830498+00:00",
+  "status": "GEDEELTELIJKE_OF_ONVOLLEDIGE_BRONGEGEVENS",
   "voor_android_app": false,
   "geschikt_voor_automatische_jaarprijs": false,
   "bronnen": [
@@ -13,15 +13,15 @@
     "ENGIE Flow Gas": {
       "status": "HISTORISCHE_EN_FORWARD_BRONWAARDEN_GECONTROLEERD",
       "index": "ZTPDAM (Heren)",
-      "historische_indexmaand": "2026-10",
-      "historische_waarde_eur_per_mwh": 85.777,
-      "geschatte_jaarparameter_eur_per_mwh": 89.2144,
+      "historische_indexmaand": "2026-11",
+      "historische_waarde_eur_per_mwh": 89.427,
+      "geschatte_jaarparameter_eur_per_mwh": 78.6723,
       "herkomst_jaarparameter": "gas_indexwaarden_bewijs.json",
-      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1",
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
       "jaarprognose_gevalideerd": true,
       "jaarparameter_bronbewijs": {
         "bron": "gas_indexwaarden_bewijs.json",
-        "tariefmaand": "2026-11",
+        "tariefmaand": "2026-12",
         "bronbewijs_consistent": true
       },
       "geschikt_voor_automatische_jaarprijs": false,
@@ -29,39 +29,37 @@
       "actueel_voor_huidige_maand": true
     },
     "OCTA+ Boost Flex Gas": {
-      "status": "HISTORISCHE_EN_FORWARD_BRONWAARDEN_GECONTROLEERD",
+      "status": "BRONCONTROLE_MISLUKT",
       "index": "ZTP RLP M",
-      "historische_indexmaand": "2026-10",
-      "historische_waarde_eur_per_mwh": 87.893,
-      "geschatte_jaarparameter_eur_per_mwh": 89.194,
-      "herkomst_jaarparameter": "https://files.octaplus.be/tariffs/parameters_forward_nl.pdf",
-      "bron_url": "https://files.octaplus.be/tariffs/parameters_aardgas_nl.pdf",
-      "jaarprognose_gevalideerd": true,
-      "jaarparameter_bronbewijs": {
-        "bron": "https://files.octaplus.be/tariffs/parameters_forward_nl.pdf",
-        "tariefmaand": "2026-11",
-        "bronbewijs_consistent": true
-      },
+      "historische_indexmaand": null,
+      "historische_waarde_eur_per_mwh": null,
+      "geschatte_jaarparameter_eur_per_mwh": null,
+      "herkomst_jaarparameter": null,
+      "bron_url": null,
+      "jaarprognose_gevalideerd": false,
+      "jaarparameter_bronbewijs": null,
       "geschikt_voor_automatische_jaarprijs": false,
-      "blokkades": [],
-      "actueel_voor_huidige_maand": true
+      "blokkades": [
+        "Historische brongegevens niet betrouwbaar bevestigd"
+      ],
+      "actueel_voor_huidige_maand": false
     },
     "Luminus BasicFlex Online Gas": {
       "status": "HISTORISCHE_EN_FORWARD_BRONWAARDEN_GECONTROLEERD",
       "index": "TTF DAH M",
-      "historische_indexmaand": "2026-10",
-      "historische_waarde_eur_per_mwh": 86.104,
-      "geschatte_jaarparameter_eur_per_mwh": 89.218,
-      "herkomst_jaarparameter": "luminus_indexen_pdf_2026-11",
-      "bron_url": "https://www.luminus.be/api-next/download/?fileId=file-e4aef677dbb655712c005c2be43bd4767dff0338-pdf&openFile=true",
+      "historische_indexmaand": "2026-11",
+      "historische_waarde_eur_per_mwh": 88.933,
+      "geschatte_jaarparameter_eur_per_mwh": 78.683,
+      "herkomst_jaarparameter": "luminus_indexen_pdf_2026-12",
+      "bron_url": "https://www.luminus.be/api-next/download/?fileId=file-efb53fb5b8fb8ec2755d833c3f1eab46174850fa-pdf&openFile=true",
       "jaarprognose_gevalideerd": true,
       "geschikt_voor_automatische_jaarprijs": false,
       "blokkades": [],
       "actueel_voor_huidige_maand": true
     }
   },
-  "alle_broncontroles_geslaagd": true,
-  "huidige_kalendermaand_utc": "2026-11",
-  "actueel_voor_huidige_maand": true,
+  "alle_broncontroles_geslaagd": false,
+  "huidige_kalendermaand_utc": "2026-12",
+  "actueel_voor_huidige_maand": false,
   "waarschuwing": "Bronindexen zijn geen volledige jaarprijzen; tariefkaarten en kosten moeten afzonderlijk worden gevalideerd."
 }

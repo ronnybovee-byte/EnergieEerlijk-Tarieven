@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2026-11-30T20:46:16.157056+00:00",
+  "gegenereerd_op_utc": "2026-12-05T14:20:13.505247+00:00",
   "bron": "gas_vaste_vergoeding_kandidaten.json",
-  "referentiemaand": "2026-11",
+  "referentiemaand": "2026-12",
   "status": "VASTE_VERGOEDING_BEWIJSCONTROLE_GEEN_JAARPRIJZEN",
   "voor_android_app": false,
   "contracten": {
@@ -10,8 +10,8 @@
       "vast_bedrag_eur_incl_btw_per_jaar": "10.00",
       "bedrag_en_pdf_bewijs_gecontroleerd": true,
       "vaste_vergoeding_volledig_gevalideerd": true,
-      "overige_kosten_eur_incl_btw": 0.0,
-      "overige_kosten_gevalideerd": true,
+      "overige_kosten_eur_incl_btw": null,
+      "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [
         {
           "pagina": 1,
@@ -37,7 +37,7 @@
         },
         {
           "pagina": 2,
-          "regel": 18,
+          "regel": 19,
           "tekst": "3. Toeslagen & heffingen",
           "context": "ORES (Namur) 31,91 4,198 140,93 2,115 889,48 1,548 0,165 | TECTO - RESA 34,59 4,640 140,93 2,259 962,74 2,241 0165 | 3. Toeslagen & heffingen | Bijdrage op energie 0,10577 Verbruik tussen O & 12.000 kWh 0,87238 | Verbruik groter dan 12.000 kWh 0,96229",
           "bron": "ocr",
@@ -48,7 +48,7 @@
         },
         {
           "pagina": 2,
-          "regel": 19,
+          "regel": 20,
           "tekst": "Bijdrage op energie 0,10577 Verbruik tussen O & 12.000 kWh 0,87238",
           "context": "TECTO - RESA 34,59 4,640 140,93 2,259 962,74 2,241 0165 | 3. Toeslagen & heffingen | Bijdrage op energie 0,10577 Verbruik tussen O & 12.000 kWh 0,87238 | Verbruik groter dan 12.000 kWh 0,96229 | Aansluitingsvergoeding 0,00750",
           "bron": "ocr",
@@ -58,8 +58,8 @@
           "bedrag_gevalideerd": false
         }
       ],
-      "pdf_sha256": "dff71fecec519c27bf6c74164133d8567be4e7ed0de4630f9e039d2d8b3fdc1d",
-      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=dff71fecec519c27bf6c74164133d8567be4e7ed0de4630f9e039d2d8b3fdc1d&ruw=1",
+      "pdf_sha256": "bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
@@ -107,15 +107,168 @@
       ]
     },
     "TotalEnergies myEssential Variabel Gas": {
-      "vast_bedrag_eur_incl_btw_per_jaar": null,
-      "bedrag_en_pdf_bewijs_gecontroleerd": false,
-      "vaste_vergoeding_volledig_gevalideerd": false,
+      "vast_bedrag_eur_incl_btw_per_jaar": "35.00",
+      "bedrag_en_pdf_bewijs_gecontroleerd": true,
+      "vaste_vergoeding_volledig_gevalideerd": true,
       "overige_kosten_eur_incl_btw": null,
       "overige_kosten_gevalideerd": false,
-      "overige_kosten_classificatie": [],
-      "pdf_sha256": null,
-      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=8ff4e5eda77b3326f76062db7f131cd7b99dec9f467699e498f6accbb7d75971&ruw=1",
-      "voorwaarden_bronregels": [],
+      "overige_kosten_classificatie": [
+        {
+          "pagina": 2,
+          "regel": 2,
+          "tekst": "Federale bijdrage 4",
+          "context": "FAST | B2C-RFLN_myEssential Variabel_GAZ_NL | 18 septembre 2025 5:09 | Federale bijdrage 4 | c€/kWh | Verbruik tussen 0 & 12.000 kWh",
+          "bron": "pdf_tekst",
+          "categorie": "REEDS_VERREKEND",
+          "motivering": "Gereguleerde kost; niet als extra leverancierskost behandelen",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 34,
+          "tekst": "Bijdrage op",
+          "context": "telactiviteit | (€/jaar) | Bijdrage op | de energie | (c€/kWh)",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 72,
+          "tekst": "3 De taksen, heffingen en bijdragen zoals die van toepassing zijn bij het opmaken van deze tariefkaart (gepubliceerd op de officiële website www.vlaamsenutsregulator.be). Elke wettelijke wijziging van taksen, heffingen of",
+          "context": "2 TotalEnergies treedt op als tussenpersoon voor het innen van de distributienetkosten. De ontvangen bedragen worden integraal doorgestort aan de distributienetbeheerder (DNB). | Distributienettarieven zoals goedgekeurd door de gewestelijke regulator (Vlaamse Nutsregulator) en gepubliceerd op diens officiële website (www.vlaamsenutsregulator.be). | 3 De taksen, heffingen en bijdragen zoals die van toepassing zijn bij het opmaken van deze tariefkaart (gepubliceerd op de officiële website www.vlaamsenutsregulator.be). Elke wettelijke wijziging van taksen, heffingen of | bijdragen wordt zonder meerkosten doorgerekend aan de klant. | 4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 73,
+          "tekst": "bijdragen wordt zonder meerkosten doorgerekend aan de klant.",
+          "context": "Distributienettarieven zoals goedgekeurd door de gewestelijke regulator (Vlaamse Nutsregulator) en gepubliceerd op diens officiële website (www.vlaamsenutsregulator.be). | 3 De taksen, heffingen en bijdragen zoals die van toepassing zijn bij het opmaken van deze tariefkaart (gepubliceerd op de officiële website www.vlaamsenutsregulator.be). Elke wettelijke wijziging van taksen, heffingen of | bijdragen wordt zonder meerkosten doorgerekend aan de klant. | 4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds | Beschermde Klanten. Het bedrag van deze bijdrage werd vastgelegd in een Koninklijk Besluit voor de toepassing van de wet van 12 april 1965 betreffende het vervoer van gasachtige",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 74,
+          "tekst": "4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds",
+          "context": "3 De taksen, heffingen en bijdragen zoals die van toepassing zijn bij het opmaken van deze tariefkaart (gepubliceerd op de officiële website www.vlaamsenutsregulator.be). Elke wettelijke wijziging van taksen, heffingen of | bijdragen wordt zonder meerkosten doorgerekend aan de klant. | 4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds | Beschermde Klanten. Het bedrag van deze bijdrage werd vastgelegd in een Koninklijk Besluit voor de toepassing van de wet van 12 april 1965 betreffende het vervoer van gasachtige | producten en andere door middel van leidingen. De CREG is gerechtigd om de correcte toepassing van de bepalingen met betrekking tot de federale bijdrage te controleren.",
+          "bron": "pdf_tekst",
+          "categorie": "REEDS_VERREKEND",
+          "motivering": "Gereguleerde kost; niet als extra leverancierskost behandelen",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 75,
+          "tekst": "Beschermde Klanten. Het bedrag van deze bijdrage werd vastgelegd in een Koninklijk Besluit voor de toepassing van de wet van 12 april 1965 betreffende het vervoer van gasachtige",
+          "context": "bijdragen wordt zonder meerkosten doorgerekend aan de klant. | 4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds | Beschermde Klanten. Het bedrag van deze bijdrage werd vastgelegd in een Koninklijk Besluit voor de toepassing van de wet van 12 april 1965 betreffende het vervoer van gasachtige | producten en andere door middel van leidingen. De CREG is gerechtigd om de correcte toepassing van de bepalingen met betrekking tot de federale bijdrage te controleren. | Overeenkomstig artikel 6.4. van de algemene verkoopvoorwaarden voor de levering van elektriciteit en/of aardgas voor particulieren, kan een Klant die voldoet aan de voorwaarden van het",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 76,
+          "tekst": "producten en andere door middel van leidingen. De CREG is gerechtigd om de correcte toepassing van de bepalingen met betrekking tot de federale bijdrage te controleren.",
+          "context": "4 De opbrengst van deze federale bijdrage is bestemd voor de financiering van drie fondsen, die worden beheerd door de CREG: het CREG-fonds, het Sociaal Energiefonds en het fonds | Beschermde Klanten. Het bedrag van deze bijdrage werd vastgelegd in een Koninklijk Besluit voor de toepassing van de wet van 12 april 1965 betreffende het vervoer van gasachtige | producten en andere door middel van leidingen. De CREG is gerechtigd om de correcte toepassing van de bepalingen met betrekking tot de federale bijdrage te controleren. | Overeenkomstig artikel 6.4. van de algemene verkoopvoorwaarden voor de levering van elektriciteit en/of aardgas voor particulieren, kan een Klant die voldoet aan de voorwaarden van het | Sociaal Tarief conform artikel 2 van het Ministerieel Besluit van 30 maart 2007, of conform artikel 4 van de Programmawet van 27 april 2007, of conform de wetgeving die deze zou",
+          "bron": "pdf_tekst",
+          "categorie": "REEDS_VERREKEND",
+          "motivering": "Gereguleerde kost; niet als extra leverancierskost behandelen",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 81,
+          "tekst": "Overeenkomstig Europese wetgeving is TotalEnergies vanaf 1 januari 2028 gehouden om jaarlijks een hoeveelheid emissierechten in te leveren die overeenstemt met de CO₂-emissies verbonden aan het aardgasverbruik van haar",
+          "context": "vervangen, genieten van het Sociaal Tarief. Vanaf het moment dat het Sociaal Tarief wordt toegepast zal de Klant genieten van dit specifieke tarief en zullen de bijzondere voorwaarden van dit | Sociaal Tarief op de Klant van toepassing zijn. | Overeenkomstig Europese wetgeving is TotalEnergies vanaf 1 januari 2028 gehouden om jaarlijks een hoeveelheid emissierechten in te leveren die overeenstemt met de CO₂-emissies verbonden aan het aardgasverbruik van haar | eindklanten. Deze verplichting impliceert een bijkomende kost, die als volgt aan de klant zal worden doorgerekend overeenkomstig de wettelijke bepalingen: | ETS2-kost = Verbruik aardgas (in MWh) × Uitstootfactor (ton CO₂/MWh) × ETS2-quotaprijs (€/ton CO₂)",
+          "bron": "pdf_tekst",
+          "categorie": "TOEKOMSTIG",
+          "motivering": "Toekomstige emissiekost; ingangsdatum uit lokale broncontext",
+          "ingangsdatum": "2028-01-01",
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 82,
+          "tekst": "eindklanten. Deze verplichting impliceert een bijkomende kost, die als volgt aan de klant zal worden doorgerekend overeenkomstig de wettelijke bepalingen:",
+          "context": "Sociaal Tarief op de Klant van toepassing zijn. | Overeenkomstig Europese wetgeving is TotalEnergies vanaf 1 januari 2028 gehouden om jaarlijks een hoeveelheid emissierechten in te leveren die overeenstemt met de CO₂-emissies verbonden aan het aardgasverbruik van haar | eindklanten. Deze verplichting impliceert een bijkomende kost, die als volgt aan de klant zal worden doorgerekend overeenkomstig de wettelijke bepalingen: | ETS2-kost = Verbruik aardgas (in MWh) × Uitstootfactor (ton CO₂/MWh) × ETS2-quotaprijs (€/ton CO₂) | - De uitstootfactor wordt vastgesteld door de bevoegde overheid.",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 83,
+          "tekst": "ETS2-kost = Verbruik aardgas (in MWh) × Uitstootfactor (ton CO₂/MWh) × ETS2-quotaprijs (€/ton CO₂)",
+          "context": "Overeenkomstig Europese wetgeving is TotalEnergies vanaf 1 januari 2028 gehouden om jaarlijks een hoeveelheid emissierechten in te leveren die overeenstemt met de CO₂-emissies verbonden aan het aardgasverbruik van haar | eindklanten. Deze verplichting impliceert een bijkomende kost, die als volgt aan de klant zal worden doorgerekend overeenkomstig de wettelijke bepalingen: | ETS2-kost = Verbruik aardgas (in MWh) × Uitstootfactor (ton CO₂/MWh) × ETS2-quotaprijs (€/ton CO₂) | - De uitstootfactor wordt vastgesteld door de bevoegde overheid. | - De ETS2-quotaprijs wordt bepaald op basis van de marktprijs van CO₂-emissierechten, vermeerderd met de bevoorradingskosten van TotalEnergies.",
+          "bron": "pdf_tekst",
+          "categorie": "TOEKOMSTIG",
+          "motivering": "Toekomstige emissiekost; ingangsdatum uit lokale broncontext",
+          "ingangsdatum": "2028-01-01",
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 85,
+          "tekst": "- De ETS2-quotaprijs wordt bepaald op basis van de marktprijs van CO₂-emissierechten, vermeerderd met de bevoorradingskosten van TotalEnergies.",
+          "context": "ETS2-kost = Verbruik aardgas (in MWh) × Uitstootfactor (ton CO₂/MWh) × ETS2-quotaprijs (€/ton CO₂) | - De uitstootfactor wordt vastgesteld door de bevoegde overheid. | - De ETS2-quotaprijs wordt bepaald op basis van de marktprijs van CO₂-emissierechten, vermeerderd met de bevoorradingskosten van TotalEnergies. | De ETS2-kost zal afzonderlijk en transparant worden vermeld op de factuur van de klant, exclusief btw. De waarde van de ETS2-quotaprijs zal worden gepubliceerd op de website van TotalEnergies zodra de markt voor | ETS2-emissierechten operationeel is. Deze bepaling is onder voorbehoud van wijzigingen in de toepasselijke wet- en regelgeving. TotalEnergies behoudt zich het recht voor om de berekeningswijze en/of de toepasselijke",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 86,
+          "tekst": "De ETS2-kost zal afzonderlijk en transparant worden vermeld op de factuur van de klant, exclusief btw. De waarde van de ETS2-quotaprijs zal worden gepubliceerd op de website van TotalEnergies zodra de markt voor",
+          "context": "- De uitstootfactor wordt vastgesteld door de bevoegde overheid. | - De ETS2-quotaprijs wordt bepaald op basis van de marktprijs van CO₂-emissierechten, vermeerderd met de bevoorradingskosten van TotalEnergies. | De ETS2-kost zal afzonderlijk en transparant worden vermeld op de factuur van de klant, exclusief btw. De waarde van de ETS2-quotaprijs zal worden gepubliceerd op de website van TotalEnergies zodra de markt voor | ETS2-emissierechten operationeel is. Deze bepaling is onder voorbehoud van wijzigingen in de toepasselijke wet- en regelgeving. TotalEnergies behoudt zich het recht voor om de berekeningswijze en/of de toepasselijke | parameters aan te passen in overeenstemming met toekomstige wettelijke- of reglementaire evoluties.",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        },
+        {
+          "pagina": 2,
+          "regel": 87,
+          "tekst": "ETS2-emissierechten operationeel is. Deze bepaling is onder voorbehoud van wijzigingen in de toepasselijke wet- en regelgeving. TotalEnergies behoudt zich het recht voor om de berekeningswijze en/of de toepasselijke",
+          "context": "- De ETS2-quotaprijs wordt bepaald op basis van de marktprijs van CO₂-emissierechten, vermeerderd met de bevoorradingskosten van TotalEnergies. | De ETS2-kost zal afzonderlijk en transparant worden vermeld op de factuur van de klant, exclusief btw. De waarde van de ETS2-quotaprijs zal worden gepubliceerd op de website van TotalEnergies zodra de markt voor | ETS2-emissierechten operationeel is. Deze bepaling is onder voorbehoud van wijzigingen in de toepasselijke wet- en regelgeving. TotalEnergies behoudt zich het recht voor om de berekeningswijze en/of de toepasselijke | parameters aan te passen in overeenstemming met toekomstige wettelijke- of reglementaire evoluties. | Het aanbod TotalEnergies myEssential Variabel is onderworpen aan de bijzondere voorwaarden van het product myEssential Variabel",
+          "bron": "pdf_tekst",
+          "categorie": "ONBEKEND",
+          "motivering": "Volledige tariefkaart en kosteneenheid controleren",
+          "ingangsdatum": null,
+          "bedrag_gevalideerd": false
+        }
+      ],
+      "pdf_sha256": "1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a&ruw=1",
+      "voorwaarden_bronregels": [
+        {
+          "pagina": 2,
+          "tekst": "0 De vaste vergoeding is een forfaitaire vergoeding per aargasaansluiting. Bij een vroegtijdige beëindiging door de Klant 6 maanden na de aanvang van de levering overeenkomstig het initiële leveringscontract of bij een"
+        },
+        {
+          "pagina": 2,
+          "tekst": "beëindiging vanaf het tweede jaar, wordt een vaste vergoeding aangerekend pro rata van het aantal leveringsdagen."
+        }
+      ],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
         "aandelen_verplicht": "onbekend",
@@ -124,10 +277,29 @@
         "zonnepanelen_verplicht": "onbekend",
         "analoge_meter_toegelaten": "onbekend",
         "variabel_contract": "onbekend",
-        "particuliere_klant": "onbekend",
-        "netgebied": "onbekend"
+        "particuliere_klant": "ja",
+        "netgebied": "ja"
       },
-      "geschiktheid_bewijs": {},
+      "geschiktheid_bewijs": {
+        "particuliere_klant": {
+          "pagina": 2,
+          "regel": 63,
+          "criteria": [
+            "particuliere_klant"
+          ],
+          "tekst": "Overeenkomstig artikel 6.4. van de algemene verkoopvoorwaarden voor de levering van elektriciteit en/of aardgas voor particulieren, kan een Klant die voldoet aan de voorwaarden van het",
+          "context": "producten en andere door middel van leidingen. De CREG is gerechtigd om de correcte toepassing van de bepalingen met betrekking tot de federale bijdrage te controleren. | Overeenkomstig artikel 6.4. van de algemene verkoopvoorwaarden voor de levering van elektriciteit en/of aardgas voor particulieren, kan een Klant die voldoet aan de voorwaarden van het | Sociaal Tarief conform artikel 2 van het Ministerieel Besluit van 30 maart 2007, of conform artikel 4 van de Programmawet van 27 april 2007, of conform de wetgeving die deze zou | vervangen, genieten van het Sociaal Tarief. Vanaf het moment dat het Sociaal Tarief wordt toegepast zal de Klant genieten van dit specifieke tarief en zullen de bijzondere voorwaarden van dit"
+        },
+        "netgebied": {
+          "pagina": 2,
+          "regel": 28,
+          "criteria": [
+            "netgebied"
+          ],
+          "tekst": "Fluvius Antwerpen 2,26 0,91 0,59 15,68 83,22 562,63 0,17 18,92 0,00",
+          "context": "Vlaamse Gewest | Fluvius Antwerpen 2,26 0,91 0,59 15,68 83,22 562,63 0,17 18,92 0,00 | Fluvius Halle-Vilvoorde 2,50 0,98 0,62 17,59 93,38 631,27 0,17 18,92 0,00 | Fluvius Imewo 2,63 1,02 0,64 18,61 98,81 668,02 0,17 18,92 0,00"
+        }
+      },
       "geschiktheid_openstaande_criteria": [
         "domiciliering_verplicht",
         "aandelen_verplicht",
@@ -135,33 +307,26 @@
         "digitale_meter_verplicht",
         "zonnepanelen_verplicht",
         "analoge_meter_toegelaten",
-        "variabel_contract",
-        "particuliere_klant",
-        "netgebied"
+        "variabel_contract"
       ],
       "voorwaarden_automatisch_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
       "blokkades": [
-        "PDF-bronbewijs niet bevestigd",
-        "Geen uniek jaarlijks bedrag met bevestigd PDF-label",
-        "Inclusief btw niet bevestigd op prijspagina",
         "Contractgeschiktheid: domiciliering_verplicht",
         "Contractgeschiktheid: aandelen_verplicht",
         "Contractgeschiktheid: groepsaankoop_verplicht",
         "Contractgeschiktheid: digitale_meter_verplicht",
         "Contractgeschiktheid: zonnepanelen_verplicht",
         "Contractgeschiktheid: analoge_meter_toegelaten",
-        "Contractgeschiktheid: variabel_contract",
-        "Contractgeschiktheid: particuliere_klant",
-        "Contractgeschiktheid: netgebied"
+        "Contractgeschiktheid: variabel_contract"
       ]
     },
     "Luminus BasicFlex Online Gas": {
       "vast_bedrag_eur_incl_btw_per_jaar": "20.00",
       "bedrag_en_pdf_bewijs_gecontroleerd": true,
       "vaste_vergoeding_volledig_gevalideerd": true,
-      "overige_kosten_eur_incl_btw": 0.0,
-      "overige_kosten_gevalideerd": true,
+      "overige_kosten_eur_incl_btw": null,
+      "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [
         {
           "pagina": 1,
@@ -263,8 +428,8 @@
           "bedrag_gevalideerd": false
         }
       ],
-      "pdf_sha256": "d1105da725c750ad6570110124ad0eab588d12f27706107efadf84453d467b65",
-      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=d1105da725c750ad6570110124ad0eab588d12f27706107efadf84453d467b65&ruw=1",
+      "pdf_sha256": "74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf&ruw=1",
       "voorwaarden_bronregels": [
         {
           "pagina": 2,
@@ -289,8 +454,8 @@
           "criteria": [
             "variabel_contract"
           ],
-          "tekst": "(november 2026) Tarief: variabel",
-          "context": "Verbruikers: residentieel | (november 2026) Tarief: variabel | Bijzondere voorwaarden: (GBFL2C2.0) Duur van het contract: 2 jaar | Geldig voor Consumenten met een jaarlijks gasverbruik < 100 MWh en aansluitingen op het lagedrukaardgasnet met jaarlijkse meteropname.Anders behoudt Luminus zich het"
+          "tekst": "(december 2026) Tarief: variabel",
+          "context": "Verbruikers: residentieel | (december 2026) Tarief: variabel | Bijzondere voorwaarden: (GBFL2C2.0) Duur van het contract: 2 jaar | Geldig voor Consumenten met een jaarlijks gasverbruik < 100 MWh en aansluitingen op het lagedrukaardgasnet met jaarlijkse meteropname.Anders behoudt Luminus zich het"
         },
         "particuliere_klant": {
           "pagina": 1,
@@ -299,7 +464,7 @@
             "netgebied"
           ],
           "tekst": "BasicFlex Online Gas Regio: Vlaanderen",
-          "context": "BasicFlex Online Gas Regio: Vlaanderen | Verbruikers: residentieel | (november 2026) Tarief: variabel"
+          "context": "BasicFlex Online Gas Regio: Vlaanderen | Verbruikers: residentieel | (december 2026) Tarief: variabel"
         },
         "netgebied": {
           "pagina": 1,
@@ -341,8 +506,8 @@
       "vast_bedrag_eur_incl_btw_per_jaar": "50.00",
       "bedrag_en_pdf_bewijs_gecontroleerd": true,
       "vaste_vergoeding_volledig_gevalideerd": true,
-      "overige_kosten_eur_incl_btw": 0.0,
-      "overige_kosten_gevalideerd": true,
+      "overige_kosten_eur_incl_btw": null,
+      "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [
         {
           "pagina": 2,
@@ -356,8 +521,8 @@
           "bedrag_gevalideerd": false
         }
       ],
-      "pdf_sha256": "dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1",
-      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1&ruw=1",
+      "pdf_sha256": "e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
       "voorwaarden_bronregels": [
         {
           "pagina": 2,
@@ -383,7 +548,7 @@
             "variabel_contract"
           ],
           "tekst": "(Type : Variabel)",
-          "context": "Flow | (Type : Variabel) | Variabele prijzen aardgas voor contracten afgesloten in November 2026 (looptijd van 2 jaar) | Voor particulieren in het Vlaamse Gewest"
+          "context": "Flow | (Type : Variabel) | Variabele prijzen aardgas voor contracten afgesloten in December 2026 (looptijd van 2 jaar) | Voor particulieren in het Vlaamse Gewest"
         },
         "particuliere_klant": {
           "pagina": 1,
@@ -392,7 +557,7 @@
             "variabel_contract"
           ],
           "tekst": "(Type : Variabel)",
-          "context": "Flow | (Type : Variabel) | Variabele prijzen aardgas voor contracten afgesloten in November 2026 (looptijd van 2 jaar) | Voor particulieren in het Vlaamse Gewest"
+          "context": "Flow | (Type : Variabel) | Variabele prijzen aardgas voor contracten afgesloten in December 2026 (looptijd van 2 jaar) | Voor particulieren in het Vlaamse Gewest"
         },
         "netgebied": {
           "pagina": 1,
@@ -427,8 +592,8 @@
       "vast_bedrag_eur_incl_btw_per_jaar": "65.00",
       "bedrag_en_pdf_bewijs_gecontroleerd": true,
       "vaste_vergoeding_volledig_gevalideerd": true,
-      "overige_kosten_eur_incl_btw": 0.0,
-      "overige_kosten_gevalideerd": true,
+      "overige_kosten_eur_incl_btw": null,
+      "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [
         {
           "pagina": 2,
@@ -607,8 +772,8 @@
           "bedrag_gevalideerd": false
         }
       ],
-      "pdf_sha256": "432590afb3a59d20b4f0050ce67166b7b576aed062da530bcb838a4e49b1e9b0",
-      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=432590afb3a59d20b4f0050ce67166b7b576aed062da530bcb838a4e49b1e9b0&ruw=1",
+      "pdf_sha256": "928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9&ruw=1",
       "voorwaarden_bronregels": [
         {
           "pagina": 3,
@@ -647,7 +812,7 @@
             "particuliere_klant"
           ],
           "tekst": "GELDIG VOOR RESIDENTIËLE KLANTEN",
-          "context": "TARIEFFICHE NOVEMBER 2026 | GELDIG VOOR RESIDENTIËLE KLANTEN | • | VLAANDEREN"
+          "context": "TARIEFFICHE DECEMBER 2026 | GELDIG VOOR RESIDENTIËLE KLANTEN | • | VLAANDEREN"
         },
         "netgebied": {
           "pagina": 2,

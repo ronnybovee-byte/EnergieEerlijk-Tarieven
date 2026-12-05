@@ -1,7 +1,7 @@
 {
   "contracten": {
     "ENGIE Flow Gas": {
-      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1&ruw=1",
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
       "factor": 0.102,
       "formule_eenheden_gevalideerd": false,
       "formule_uitkomst_eenheid": "ct/kWh",
@@ -11,12 +11,12 @@
       "index_eenheid": "EUR/MWh",
       "index_omrekenfactor": 1.0,
       "is_huidige_maand": true,
-      "pdf_sha256": "dc12088e63cec5de4e893c6ed2003903804ad794b2b31d08257f3e30ce222da1",
-      "tariefmaand": "2026-11",
-      "toeslag": 1.0095
+      "pdf_sha256": "e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+      "tariefmaand": "2026-12",
+      "toeslag": 1.0535
     },
     "Ecofix Flexy Online": {
-      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=dff71fecec519c27bf6c74164133d8567be4e7ed0de4630f9e039d2d8b3fdc1d&ruw=1",
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd&ruw=1",
       "factor": 0.101,
       "formule_eenheden_gevalideerd": false,
       "formule_uitkomst_eenheid": "ct/kWh",
@@ -26,12 +26,12 @@
       "index_eenheid": "EUR/MWh",
       "index_omrekenfactor": null,
       "is_huidige_maand": true,
-      "pdf_sha256": "dff71fecec519c27bf6c74164133d8567be4e7ed0de4630f9e039d2d8b3fdc1d",
-      "tariefmaand": "2026-11",
+      "pdf_sha256": "bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd",
+      "tariefmaand": "2026-12",
       "toeslag": 0.22
     },
     "Luminus BasicFlex Online Gas": {
-      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=d1105da725c750ad6570110124ad0eab588d12f27706107efadf84453d467b65&ruw=1",
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf&ruw=1",
       "factor": 0.1001,
       "formule_eenheden_gevalideerd": false,
       "formule_uitkomst_eenheid": "ct/kWh",
@@ -41,12 +41,12 @@
       "index_eenheid": "EUR/MWh",
       "index_omrekenfactor": 1.0,
       "is_huidige_maand": true,
-      "pdf_sha256": "d1105da725c750ad6570110124ad0eab588d12f27706107efadf84453d467b65",
-      "tariefmaand": "2026-11",
+      "pdf_sha256": "74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf",
+      "tariefmaand": "2026-12",
       "toeslag": 0.5279
     },
     "OCTA+ Boost Flex Gas": {
-      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=432590afb3a59d20b4f0050ce67166b7b576aed062da530bcb838a4e49b1e9b0&ruw=1",
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9&ruw=1",
       "factor": 1.02,
       "formule_eenheden_gevalideerd": true,
       "formule_uitkomst_eenheid": "ct/kWh",
@@ -56,23 +56,28 @@
       "index_eenheid": "ct/kWh",
       "index_omrekenfactor": 0.1,
       "is_huidige_maand": true,
-      "pdf_sha256": "432590afb3a59d20b4f0050ce67166b7b576aed062da530bcb838a4e49b1e9b0",
-      "tariefmaand": "2026-11",
+      "pdf_sha256": "928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9",
+      "tariefmaand": "2026-12",
       "toeslag": 0.32
     },
     "TotalEnergies myEssential Variabel Gas": {
-      "bron_url": null,
+      "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a&ruw=1",
       "factor": 0.101,
-      "geldigheid_bewijs": "geen_gevalideerde_actuele_tariefkaart",
-      "geldigheid_status": "nog_te_bevestigen",
+      "formule_eenheden_gevalideerd": false,
+      "formule_uitkomst_eenheid": "ct/kWh",
+      "geldigheid_bewijs": "expliciete_contractperiode_in_pdf",
+      "geldigheid_status": "contractperiode_herkend",
       "index": "TTF_M_RLP",
-      "is_huidige_maand": false,
-      "tariefmaand": null,
-      "toeslag": 0.574
+      "index_eenheid": "EUR/MWh",
+      "index_omrekenfactor": null,
+      "is_huidige_maand": true,
+      "pdf_sha256": "1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a",
+      "tariefmaand": "2026-12",
+      "toeslag": 0.564
     }
   },
-  "gegenereerd_op_utc": "2026-11-30T20:45:43.740635+00:00",
-  "laatst_gecontroleerd_utc": "2026-11-30T20:46:41.794316+00:00",
+  "gegenereerd_op_utc": "2026-12-05T14:19:34.158119+00:00",
+  "laatst_gecontroleerd_utc": "2026-12-05T14:20:46.675721+00:00",
   "schema_version": 1,
   "status": "alleen_gevalideerde_prijsformules",
   "waarschuwing": "Geldigheidsmaanden zijn alleen herkend bij expliciete contractperiodes. Dit bevestigt geen actuele bronbeschikbaarheid, indexdefinitie, indexwaarde, vaste vergoeding of totale jaarprijs."
