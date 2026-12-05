@@ -275,6 +275,8 @@ def controleer_product(product):
 
     prijzen = lees_prijzen(inhoud, paginas, product_id)
 
+    if product.get("tariefmaand", "").strip() != TARIEFMAAND.strftime("%Y-%m"):
+        raise ValueError(f"CSV-tariefmaand onjuist: {product_id}")
     overige = controleer_overige_kosten(product)
     print(f"OK overige kosten: EUR {overige:.2f} (gevalideerd)")
     fouten = []
