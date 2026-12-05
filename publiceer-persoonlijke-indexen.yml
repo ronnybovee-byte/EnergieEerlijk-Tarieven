@@ -1,0 +1,31 @@
+name: Publiceer persoonlijke indexen
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 8 6 * *'
+permissions:
+  contents: write
+concurrency:
+  group: persoonlijke-indexen
+  cancel-in-progress: false
+jobs:
+  publiceer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python publiceer_persoonlijke_indexen.py
+      - name: Publiceer uitsluitend gevalideerde indexen
+        run: |
+          git add persoonlijke_indexen.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualiseer persoonlijke maandindexen'
+          git pull --rebase origin main
+          git push origin HEAD:main
