@@ -3,13 +3,24 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '45 8 6 * *'
+  workflow_run:
+    workflows:
+      - Maandprijzen automatisch bijwerken
+    types:
+      - completed
+    branches:
+      - main
+
 permissions:
   contents: write
+
 concurrency:
   group: persoonlijke-indexen
   cancel-in-progress: false
+
 jobs:
   publiceer:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
