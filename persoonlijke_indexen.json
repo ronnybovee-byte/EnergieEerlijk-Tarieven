@@ -128,5 +128,11 @@
       "2026-10": 85.777,
       "2026-11": 89.427
     }
+  },
+  "EPEXDAM_AFNAME_JAAR": {
+    "bron": "ENGIE Flow offici\u00eble tariefkaart (10667)",
+    "maanden": {
+      "2026-12": 162.4
+    }
   }
 }
