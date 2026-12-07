@@ -111,6 +111,21 @@ def vergelijk(naam, kandidaat, referentie, sessie):
                 tekst_norm
             ))
 
+            uitkomst_bevestigd = bool(re.search(
+                r'het resultaat van deze formules is een bedrag uitgedrukt in\s+c\s*€\s*/\s*kwh\b',
+                tekst_norm
+            ))
+            excl_btw_bevestigd = bool(re.search(
+                r'de formule exclusief btw van toepassing voor\s+\w+\s+20\d{2}\s+is\s*:',
+                tekst_norm
+            ))
+            resultaat['formule_eenheden_gevalideerd'] = (
+                resultaat['index_eenheid_gevalideerd']
+                and uitkomst_bevestigd and excl_btw_bevestigd
+                and resultaat['index_eenheid_verwacht'] == 'EUR/MWh'
+                and resultaat['formule_uitkomst_eenheid_verwacht'] == 'ct/kWh'
+            )
+
         elif naam == 'Luminus BasicFlex Online Gas':
             resultaat['index_eenheid_gevalideerd'] = bool(re.search(
                 r'ttf\s+dah\s+m\s*=\s*\d+[,.]\d+\s*€/mwh',
