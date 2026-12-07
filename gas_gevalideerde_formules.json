@@ -3,7 +3,7 @@
     "ENGIE Flow Gas": {
       "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
       "factor": 0.102,
-      "formule_eenheden_gevalideerd": false,
+      "formule_eenheden_gevalideerd": true,
       "formule_uitkomst_eenheid": "ct/kWh",
       "geldigheid_bewijs": "expliciete_contractperiode_in_pdf",
       "geldigheid_status": "contractperiode_herkend",
@@ -76,8 +76,8 @@
       "toeslag": 0.564
     }
   },
-  "gegenereerd_op_utc": "2026-12-07T13:42:30.168315+00:00",
-  "laatst_gecontroleerd_utc": "2026-12-07T13:43:25.278102+00:00",
+  "gegenereerd_op_utc": "2026-12-07T13:50:00.507169+00:00",
+  "laatst_gecontroleerd_utc": "2026-12-07T13:50:58.971784+00:00",
   "schema_version": 1,
   "status": "alleen_gevalideerde_prijsformules",
   "waarschuwing": "Geldigheidsmaanden zijn alleen herkend bij expliciete contractperiodes. Dit bevestigt geen actuele bronbeschikbaarheid, indexdefinitie, indexwaarde, vaste vergoeding of totale jaarprijs."
