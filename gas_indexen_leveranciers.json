@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2026-12-07T13:50:40.818110+00:00",
+  "gegenereerd_op_utc": "2026-12-07T13:57:42.654040+00:00",
   "voor_android_app": false,
   "status": "HISTORISCHE_BRONCONTROLE_GEEN_JAARPRIJS",
   "contracten": {
@@ -16,8 +16,20 @@
       "status": "BRONADAPTER_NOG_NIET_GEVALIDEERD"
     },
     "OCTA+ Boost Flex Gas": {
-      "status": "BRON_NIET_BEREIKBAAR_OF_FORMAAT_ONBEKEND",
-      "fout": "ValueError: OCTA+-index van de vorige volledige maand ontbreekt"
+      "status": "HISTORISCHE_INDEX_GEVONDEN",
+      "bron_url": "https://files.octaplus.be/tariffs/parameters_aardgas_nl.pdf",
+      "index": "ZTP RLP M",
+      "index_definitie": "ZTP RLP Maand",
+      "laatste_volledige_maand": "2026-11",
+      "waarde_eur_per_mwh": 89.214,
+      "waarde_ct_per_kwh": 8.9214,
+      "aantal_historische_maanden": 26,
+      "jaarprognose_gevalideerd": true,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "jaarparameter_tariefmaand": "2026-12",
+      "geschatte_jaarparameter_eur_per_mwh": 78.596,
+      "jaarparameter_bron_url": "https://files.octaplus.be/tariffs/parameters_forward_nl.pdf",
+      "herkomst_jaarparameter": "OCTA+ officiële PDF"
     }
   }
 }
