@@ -76,8 +76,8 @@
       "toeslag": 0.564
     }
   },
-  "gegenereerd_op_utc": "2026-12-05T14:50:45.030863+00:00",
-  "laatst_gecontroleerd_utc": "2026-12-05T14:51:59.129546+00:00",
+  "gegenereerd_op_utc": "2026-12-07T13:42:30.168315+00:00",
+  "laatst_gecontroleerd_utc": "2026-12-07T13:43:25.278102+00:00",
   "schema_version": 1,
   "status": "alleen_gevalideerde_prijsformules",
   "waarschuwing": "Geldigheidsmaanden zijn alleen herkend bij expliciete contractperiodes. Dit bevestigt geen actuele bronbeschikbaarheid, indexdefinitie, indexwaarde, vaste vergoeding of totale jaarprijs."
