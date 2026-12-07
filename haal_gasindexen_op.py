@@ -71,33 +71,43 @@ def collect_octaplus():
     response.raise_for_status()
     if not response.content.startswith(b'%PDF'):
         raise ValueError('Bron is geen PDF')
-    with pdfplumber.open(io.BytesIO(response.content)) as pdf:
-        lines = '\n'.join((p.extract_text(layout=False) or '') for p in pdf.pages).splitlines()
-    heading = next((line for line in lines if 'ZTP RLP Mois' in line and 'Periode' in line), None)
-    if not heading:
-        raise ValueError('Verwachte kolomkop ZTP RLP Mois ontbreekt')
-    headers = re.split(r'\s{2,}', heading.strip())
-    # pdfplumber can collapse spacing; the known published table has five numerical columns.
-    if 'ZTP RLP Mois' not in heading or 'TTF RLP Mois' not in heading:
-        raise ValueError('Kolomindeling niet herkenbaar')
+    # Gebruik fysieke kolomposities zodat lege cellen niet opschuiven.
     found = {}
-    for line in lines:
-        match = re.match(r'^\s*(\d{2})/(\d{4})\s+(.+)$', line)
-        if not match:
-            continue
-        month, year, tail = match.groups()
-        date = f'{year}-{month}'
-        values = tail.split()
-        # Only accept rows with all five columns, never guess a missing ZTP RLP value.
-        if len(values) != 5 or not all(re.fullmatch(r'\d+(?:[,.]\d+)?', v) for v in values):
-            continue
-        value = float(values[3].replace(',', '.'))
-        if not (1 <= value <= 1000):
-            continue
-        # Dubbele maandregels mogen geen verschillende indexwaarden bevatten.
-        if date in found and abs(found[date] - value) > 0.00001:
-            raise ValueError(f'Tegenstrijdige OCTA+-index voor {date}')
-        found[date] = value
+    with pdfplumber.open(io.BytesIO(response.content)) as pdf:
+        for page in pdf.pages:
+            words = page.extract_words()
+            rows = {}
+            for word in words:
+                y = word['top']
+                key = next((k for k in rows if abs(k-y) <= 2), y)
+                rows.setdefault(key, []).append(word)
+            header = None
+            for row in rows.values():
+                row.sort(key=lambda w: w['x0'])
+                if ' '.join(w['text'] for w in row) == 'Periode TTF101 Mois TTF103 Trimestre TTF RLP Mois ZTP RLP Mois ZTP RLP Trimestre':
+                    header = row
+                    break
+            if header is None:
+                continue
+            # Grenzen tussen de aangrenzende kolomkoppen.
+            left = (header[7]['x1'] + header[8]['x0']) / 2
+            right = (header[10]['x1'] + header[11]['x0']) / 2
+            for row in rows.values():
+                row.sort(key=lambda w: w['x0'])
+                match = re.fullmatch(r'(0[1-9]|1[0-2])/(20\d{2})', row[0]['text'])
+                if not match:
+                    continue
+                month, year = match.groups()
+                date = f'{year}-{month}'
+                values = [w['text'] for w in row if left <= (w['x0']+w['x1'])/2 < right]
+                if len(values) != 1 or not re.fullmatch(r'\d+(?:[,.]\d+)?', values[0]):
+                    continue
+                value = float(values[0].replace(',', '.'))
+                if not 1 <= value <= 1000:
+                    continue
+                if date in found and abs(found[date]-value) > 0.00001:
+                    raise ValueError(f'Tegenstrijdige OCTA+-index voor {date}')
+                found[date] = value
     if not found:
         raise ValueError('Geen volledige rijen met ZTP RLP Maand gevonden')
     
