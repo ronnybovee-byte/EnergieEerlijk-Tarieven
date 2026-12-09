@@ -5,8 +5,23 @@
       "status": "tariefkaart_maandprijs",
       "tariefmaand": "2026-12"
     },
+    "Ecofix Flexy Online": {
+      "gas_ct": 8.66,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
     "Luminus BasicFlex Online Gas": {
       "gas_ct": 10.0,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "OCTA+ Boost Flex Gas": {
+      "gas_ct": 8.84,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "TotalEnergies myEssential Variabel Gas": {
+      "gas_ct": 10.08,
       "status": "tariefkaart_maandprijs",
       "tariefmaand": "2026-12"
     }

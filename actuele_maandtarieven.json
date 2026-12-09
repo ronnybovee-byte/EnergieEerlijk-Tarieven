@@ -6,6 +6,12 @@
       "status": "tariefkaart_maandprijs",
       "tariefmaand": "2026-12"
     },
+    "10940": {
+      "dag_ct": 24.12,
+      "nacht_ct": 19.13,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
     "12710": {
       "dag_ct": 31.707,
       "nacht_ct": 25.202,
@@ -45,6 +51,36 @@
     "17100": {
       "dag_ct": 34.6,
       "nacht_ct": 27.27,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "17211": {
+      "dag_ct": 19.53,
+      "nacht_ct": 18.67,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "17280": {
+      "dag_ct": 19.53,
+      "nacht_ct": 18.67,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "18399": {
+      "dag_ct": 22.19,
+      "nacht_ct": 17.5,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "18405": {
+      "dag_ct": 24.89,
+      "nacht_ct": 20.21,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "18582": {
+      "dag_ct": 21.4,
+      "nacht_ct": 16.72,
       "status": "tariefkaart_maandprijs",
       "tariefmaand": "2026-12"
     }
