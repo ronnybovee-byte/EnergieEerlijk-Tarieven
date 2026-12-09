@@ -289,3 +289,45 @@ def lees_elegant(pdf_pad, tariefmaand=None):
         "vast_eur": bedrag(vast.group(1)),
         "groen_wkk_ct": bedrag(groen.group(1)) + bedrag(wkk.group(1)),
     }
+
+
+# Aanvullende maandindicaties uit dezelfde reeds uitgelezen PDF-tekst.
+# De bestaande vier jaarprijsvelden blijven onaangeroerd.
+def lees_actuele_maandprijs(tekst, contract, tariefmaand, gas=False):
+    maandnaam, jaar = verwachte_tariefmaand(tariefmaand)
+    if not re.search(rf"\b{maandnaam}\s+{jaar}\b", tekst, re.I):
+        return None
+    patronen = {
+        "ENGIE": r"^Maandelijkse Afname\(2\).*?$",
+        "Luminus": r"^Geleverd .*?$",
+        "Elegant": r"Maandelijkse prijzen[^\n]*\n[^\n]*\n(Afname[^\n]*)",
+        "ENGIE Flow Gas": r"^Maandelijkse prijzen\s*\n(\d+,\d+)\s*$",
+        "Luminus BasicFlex Online Gas": r"^Energie \(c€/kWh\) (\d+,\d+)\s*$",
+    }
+    patroon = patronen.get(contract)
+    if not patroon:
+        return None
+    if gas and not all(w.casefold() in tekst.casefold() for w in contract.split()[1:]):
+        return None
+    regels = re.findall(patroon, tekst, re.I | re.M)
+    if len(regels) != 1:
+        return None
+    waarden = [bedrag(v) for v in re.findall(r"\d+,\d+", regels[0])]
+    verwacht = 1 if gas else (5 if contract == "ENGIE" else 4)
+    if len(waarden) != verwacht or any(v < 0 for v in waarden):
+        return None
+    rij = {"tariefmaand": tariefmaand.strftime("%Y-%m"), "status": "tariefkaart_maandprijs"}
+    if gas:
+        rij["gas_ct"] = float(waarden[0])
+    else:
+        rij.update(dag_ct=float(waarden[1]), nacht_ct=float(waarden[2]))
+    return rij
+
+
+def schrijf_maandprijzen(pad, contracten):
+    import json
+    from pathlib import Path
+    doel = Path(pad)
+    tijdelijk = doel.with_suffix(".json.tmp")
+    tijdelijk.write_text(json.dumps({"schema_version": 1, "contracten": contracten}, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tijdelijk.replace(doel)

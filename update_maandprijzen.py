@@ -1,4 +1,5 @@
 
+from lees_tariefkaart import lees_actuele_maandprijs, schrijf_maandprijzen
 import hashlib
 import csv
 import io
@@ -161,6 +162,7 @@ def hoofdprogramma():
 
     nieuwe_prijzen = {}
     nieuwe_kosten = {}
+    maandprijzen = {}
 
     for product in producten:
         product_id = product["id"].strip()
@@ -171,6 +173,9 @@ def hoofdprogramma():
 
         controleer_contract(paginas, product_id)
         prijzen = lees_prijzen(inhoud, paginas, product_id)
+        maandprijs = lees_actuele_maandprijs(paginas[0], PRODUCTEN[product_id][0], TARIEFMAAND)
+        if maandprijs is not None:
+            maandprijzen[product_id] = maandprijs
 
         gecontroleerd = {}
 
@@ -234,6 +239,8 @@ def hoofdprogramma():
 
     print(f"Tariefmaand: {tariefmaand}")
     print(f"Aantal wijzigingen: {wijzigingen}")
+
+    schrijf_maandprijzen("actuele_maandtarieven.json", maandprijzen)
 
     if wijzigingen == 0:
         print("Geen wijzigingen. CSV blijft ongewijzigd.")

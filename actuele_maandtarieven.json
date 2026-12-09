@@ -1,0 +1,53 @@
+{
+  "contracten": {
+    "10667": {
+      "dag_ct": 33.89,
+      "nacht_ct": 26.58,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "12710": {
+      "dag_ct": 31.707,
+      "nacht_ct": 25.202,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "13419": {
+      "dag_ct": 35.21,
+      "nacht_ct": 28.11,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "15818": {
+      "dag_ct": 33.326,
+      "nacht_ct": 26.094,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "15824": {
+      "dag_ct": 33.781,
+      "nacht_ct": 26.603,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "16065": {
+      "dag_ct": 28.91,
+      "nacht_ct": 28.32,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "16083": {
+      "dag_ct": 28.91,
+      "nacht_ct": 28.32,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "17100": {
+      "dag_ct": 34.6,
+      "nacht_ct": 27.27,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    }
+  },
+  "schema_version": 1
+}

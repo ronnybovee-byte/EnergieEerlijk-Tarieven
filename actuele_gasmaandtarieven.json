@@ -1,0 +1,15 @@
+{
+  "contracten": {
+    "ENGIE Flow Gas": {
+      "gas_ct": 10.786,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    },
+    "Luminus BasicFlex Online Gas": {
+      "gas_ct": 10.0,
+      "status": "tariefkaart_maandprijs",
+      "tariefmaand": "2026-12"
+    }
+  },
+  "schema_version": 1
+}

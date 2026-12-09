@@ -4,6 +4,10 @@
 Leest gas_gevonden_tariefkaarten.json en gas_gevalideerde_formules.json.
 Schrijft uitsluitend gas_archief_validatie.json. Vereist requests en pymupdf.
 """
+from lees_tariefkaart import lees_actuele_maandprijs, schrijf_maandprijzen
+from datetime import date
+from io import BytesIO
+import pdfplumber
 import hashlib
 import json
 import re
@@ -23,7 +27,7 @@ def lees_json(pad):
     return json.loads(pad.read_text(encoding='utf-8'))
 
 
-def controleer_pdf(url, maand, sessie):
+def controleer_pdf(url, maand, sessie, naam=None):
     resultaat = {'pdf_url': url, 'tariefmaand_archief': maand, 'status': 'niet_gevalideerd'}
     parsed = urlparse(url)
     if parsed.scheme != 'https' or parsed.hostname != 'energieplatform-vlaanderen.be':
@@ -57,7 +61,12 @@ def controleer_pdf(url, maand, sessie):
         resultaat['maand_vermeld_in_pdf'] = bool(re.search(
             rf'\b{maandnaam}\s+{jaar}\b|\b{maandnummer}[/-]{jaar}\b',
             tekst, re.IGNORECASE))
-        resultaat['status'] = ('pdf_technisch_gecontroleerd' if resultaat['hash_komt_overeen']
+        if naam and sha == expected_hash and maand == date.today().strftime('%Y-%m'):
+            with pdfplumber.open(BytesIO(data)) as pdf:
+                prijs = lees_actuele_maandprijs(pdf.pages[0].extract_text() or '', naam, date.today(), gas=True)
+            if prijs is not None:
+                resultaat['maandprijs'] = prijs
+        resultaat['status'] = ('pdf_technisch_gecontroleerd'  if resultaat['hash_komt_overeen']
                                else 'hash_afwijking')
         resultaat['reden'] = ('PDF bereikbaar; maandvermelding is slechts indicatief, '
                               'prijsformule en contractidentiteit niet gevalideerd')
@@ -92,10 +101,14 @@ def main():
                 continue
             nieuwste = max(kandidaten, key=lambda k: k.get('tariefmaand_archief', ''))
             resultaat = controleer_pdf(nieuwste.get('pdf_url', ''),
-                                       nieuwste.get('tariefmaand_archief', ''), sessie)
+                                       nieuwste.get('tariefmaand_archief', ''), sessie, naam)
             uitvoer['contracten'][naam] = resultaat
             print(f"{naam}: {resultaat['status']}; maand={resultaat['tariefmaand_archief']}; "
                   f"maand_vermeld={resultaat.get('maand_vermeld_in_pdf', 'onbekend')}")
+    schrijf_maandprijzen('actuele_gasmaandtarieven.json', {
+        naam: rij['maandprijs'] for naam, rij in uitvoer['contracten'].items()
+        if 'maandprijs' in rij
+    })
     tijdelijk = UITVOER.with_suffix('.json.tmp')
     tijdelijk.write_text(json.dumps(uitvoer, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     tijdelijk.replace(UITVOER)
