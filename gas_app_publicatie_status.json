@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2026-12-09T08:45:44.609566+00:00",
+  "gegenereerd_op_utc": "2026-12-22T10:22:37.112708+00:00",
   "bron": "gas_archiefformules_vergelijking.json",
   "aanvullende_bronnen": [
     "gas_vaste_vergoedingen_validatie.json",
@@ -8,36 +8,68 @@
     "gas_bronregister.json",
     "gas_indexwaarden_bewijs.json"
   ],
-  "status": "BRONVRIJGAVE",
+  "status": "BRONCONTROLES_GEEN_AUTOMATISCHE_JAARPRIJZEN",
   "referentiemaand": "2026-12",
   "kostenberekening": "Android",
-  "voor_android_app": true,
+  "voor_android_app": false,
   "contracten": {
     "ENGIE Flow Gas": {
-      "persoonlijke_index_vrijgegeven": true,
+      "persoonlijke_index_vrijgegeven": false,
       "rechtstreekse_energieprijs_gevalideerd": false,
       "geschatte_energieprijs_ct_per_kwh_incl_btw": null,
       "berekeningsmethode": "indexformule",
       "bestaande_contractselectie": true,
       "strijdige_contractvoorwaarden": [],
-      "historische_indexbron_gecontroleerd": true,
-      "jaarprognose_gevalideerd": true,
-      "formule_gecontroleerd": true,
-      "geschikt_voor_automatische_jaarprijs": true,
-      "blokkades": []
+      "historische_indexbron_gecontroleerd": false,
+      "jaarprognose_gevalideerd": false,
+      "formule_gecontroleerd": false,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "blokkades": [
+        "Tariefmaand niet bevestigd als 2026-12",
+        "Formulevergelijking niet geslaagd",
+        "Contract of maand niet herkend",
+        "Formule wijkt af: eenheden nog niet bevestigd",
+        "Formulevergelijking met Android-bronbestand mislukt",
+        "Indexeenheid of omrekenfactor niet bevestigd",
+        "Historische indexbron niet volledig geverifieerd",
+        "Jaarprognose index niet gevalideerd",
+        "Vaste leveranciersvergoeding niet volledig geverifieerd",
+        "Vaste vergoeding komt niet uit dezelfde tariefkaart",
+        "Bruikbare jaarparameter ontbreekt",
+        "Indexnaam wijkt af van tariefformule",
+        "Ongeldige formulecomponent: factor",
+        "Ongeldige formulecomponent: toeslag",
+        "Ongeldig vast bedrag"
+      ]
     },
     "Ecofix Flexy Online": {
       "persoonlijke_index_vrijgegeven": false,
-      "rechtstreekse_energieprijs_gevalideerd": true,
-      "geschatte_energieprijs_ct_per_kwh_incl_btw": 8.65,
-      "berekeningsmethode": "rechtstreekse_tariefkaartprijs",
+      "rechtstreekse_energieprijs_gevalideerd": false,
+      "geschatte_energieprijs_ct_per_kwh_incl_btw": null,
+      "berekeningsmethode": "indexformule",
       "bestaande_contractselectie": true,
       "strijdige_contractvoorwaarden": [],
       "historische_indexbron_gecontroleerd": false,
       "jaarprognose_gevalideerd": false,
-      "formule_gecontroleerd": true,
-      "geschikt_voor_automatische_jaarprijs": true,
-      "blokkades": []
+      "formule_gecontroleerd": false,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "blokkades": [
+        "Tariefmaand niet bevestigd als 2026-12",
+        "Formulevergelijking niet geslaagd",
+        "Contract of maand niet herkend",
+        "Formule wijkt af: eenheden nog niet bevestigd",
+        "Formulevergelijking met Android-bronbestand mislukt",
+        "Indexeenheid of omrekenfactor niet bevestigd",
+        "Historische indexbron niet volledig geverifieerd",
+        "Jaarprognose index niet gevalideerd",
+        "Vaste leveranciersvergoeding niet volledig geverifieerd",
+        "Vaste vergoeding komt niet uit dezelfde tariefkaart",
+        "Bruikbare jaarparameter ontbreekt",
+        "Indexnaam wijkt af van tariefformule",
+        "Ongeldige formulecomponent: factor",
+        "Ongeldige formulecomponent: toeslag",
+        "Ongeldig vast bedrag"
+      ]
     },
     "Luminus BasicFlex Online Gas": {
       "persoonlijke_index_vrijgegeven": false,
@@ -48,9 +80,22 @@
       "strijdige_contractvoorwaarden": [],
       "historische_indexbron_gecontroleerd": true,
       "jaarprognose_gevalideerd": true,
-      "formule_gecontroleerd": true,
-      "geschikt_voor_automatische_jaarprijs": true,
-      "blokkades": []
+      "formule_gecontroleerd": false,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "blokkades": [
+        "Tariefmaand niet bevestigd als 2026-12",
+        "Formulevergelijking niet geslaagd",
+        "Contract of maand niet herkend",
+        "Formule wijkt af: eenheden nog niet bevestigd",
+        "Formulevergelijking met Android-bronbestand mislukt",
+        "Indexeenheid of omrekenfactor niet bevestigd",
+        "Vaste leveranciersvergoeding niet volledig geverifieerd",
+        "Vaste vergoeding komt niet uit dezelfde tariefkaart",
+        "Indexnaam wijkt af van tariefformule",
+        "Ongeldige formulecomponent: factor",
+        "Ongeldige formulecomponent: toeslag",
+        "Ongeldig vast bedrag"
+      ]
     },
     "OCTA+ Boost Flex Gas": {
       "persoonlijke_index_vrijgegeven": false,
@@ -61,22 +106,51 @@
       "strijdige_contractvoorwaarden": [],
       "historische_indexbron_gecontroleerd": true,
       "jaarprognose_gevalideerd": true,
-      "formule_gecontroleerd": true,
-      "geschikt_voor_automatische_jaarprijs": true,
-      "blokkades": []
+      "formule_gecontroleerd": false,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "blokkades": [
+        "Tariefmaand niet bevestigd als 2026-12",
+        "Formulevergelijking niet geslaagd",
+        "Contract of maand niet herkend",
+        "Formule wijkt af: eenheden nog niet bevestigd",
+        "Formulevergelijking met Android-bronbestand mislukt",
+        "Indexeenheid of omrekenfactor niet bevestigd",
+        "Vaste leveranciersvergoeding niet volledig geverifieerd",
+        "Vaste vergoeding komt niet uit dezelfde tariefkaart",
+        "Indexnaam wijkt af van tariefformule",
+        "Ongeldige formulecomponent: factor",
+        "Ongeldige formulecomponent: toeslag",
+        "Ongeldig vast bedrag"
+      ]
     },
     "TotalEnergies myEssential Variabel Gas": {
       "persoonlijke_index_vrijgegeven": false,
-      "rechtstreekse_energieprijs_gevalideerd": true,
-      "geschatte_energieprijs_ct_per_kwh_incl_btw": 9.01,
-      "berekeningsmethode": "rechtstreekse_tariefkaartprijs",
+      "rechtstreekse_energieprijs_gevalideerd": false,
+      "geschatte_energieprijs_ct_per_kwh_incl_btw": null,
+      "berekeningsmethode": "indexformule",
       "bestaande_contractselectie": true,
       "strijdige_contractvoorwaarden": [],
       "historische_indexbron_gecontroleerd": false,
       "jaarprognose_gevalideerd": false,
-      "formule_gecontroleerd": true,
-      "geschikt_voor_automatische_jaarprijs": true,
-      "blokkades": []
+      "formule_gecontroleerd": false,
+      "geschikt_voor_automatische_jaarprijs": false,
+      "blokkades": [
+        "Tariefmaand niet bevestigd als 2026-12",
+        "Formulevergelijking niet geslaagd",
+        "Contract of maand niet herkend",
+        "Formule wijkt af: eenheden nog niet bevestigd",
+        "Formulevergelijking met Android-bronbestand mislukt",
+        "Indexeenheid of omrekenfactor niet bevestigd",
+        "Historische indexbron niet volledig geverifieerd",
+        "Jaarprognose index niet gevalideerd",
+        "Vaste leveranciersvergoeding niet volledig geverifieerd",
+        "Vaste vergoeding komt niet uit dezelfde tariefkaart",
+        "Bruikbare jaarparameter ontbreekt",
+        "Indexnaam wijkt af van tariefformule",
+        "Ongeldige formulecomponent: factor",
+        "Ongeldige formulecomponent: toeslag",
+        "Ongeldig vast bedrag"
+      ]
     }
   }
 }
