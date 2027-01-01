@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "gecontroleerd_op_utc": "2027-01-01T14:31:17.635599+00:00",
+  "status": "alleen_technische_pdf_controle",
+  "waarschuwing": "Geen prijs-, formule-, index- of contractvalidatie. Niets automatisch publiceren.",
+  "contracten": {
+    "Ecofix Flexy Online": {
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd&ruw=1",
+      "tariefmaand_archief": "2026-12",
+      "status": "pdf_technisch_gecontroleerd",
+      "sha256": "bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd",
+      "pdf_bytes": 801819,
+      "hash_komt_overeen": true,
+      "maand_vermeld_in_pdf": true,
+      "maandprijs": {
+        "tariefmaand": "2026-12",
+        "status": "tariefkaart_maandprijs",
+        "gas_ct": 8.66
+      },
+      "reden": "PDF bereikbaar; maandvermelding is slechts indicatief, prijsformule en contractidentiteit niet gevalideerd"
+    },
+    "TotalEnergies myEssential Variabel Gas": {
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a&ruw=1",
+      "tariefmaand_archief": "2026-12",
+      "status": "pdf_technisch_gecontroleerd",
+      "sha256": "1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a",
+      "pdf_bytes": 452213,
+      "hash_komt_overeen": true,
+      "maand_vermeld_in_pdf": true,
+      "maandprijs": {
+        "tariefmaand": "2026-12",
+        "status": "tariefkaart_maandprijs",
+        "gas_ct": 10.08
+      },
+      "reden": "PDF bereikbaar; maandvermelding is slechts indicatief, prijsformule en contractidentiteit niet gevalideerd"
+    },
+    "Luminus BasicFlex Online Gas": {
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf&ruw=1",
+      "tariefmaand_archief": "2026-12",
+      "status": "pdf_technisch_gecontroleerd",
+      "sha256": "74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf",
+      "pdf_bytes": 166802,
+      "hash_komt_overeen": true,
+      "maand_vermeld_in_pdf": true,
+      "maandprijs": {
+        "tariefmaand": "2026-12",
+        "status": "tariefkaart_maandprijs",
+        "gas_ct": 10.0
+      },
+      "reden": "PDF bereikbaar; maandvermelding is slechts indicatief, prijsformule en contractidentiteit niet gevalideerd"
+    },
+    "ENGIE Flow Gas": {
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
+      "tariefmaand_archief": "2026-12",
+      "status": "pdf_technisch_gecontroleerd",
+      "sha256": "e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+      "pdf_bytes": 166415,
+      "hash_komt_overeen": true,
+      "maand_vermeld_in_pdf": true,
+      "maandprijs": {
+        "tariefmaand": "2026-12",
+        "status": "tariefkaart_maandprijs",
+        "gas_ct": 10.786
+      },
+      "reden": "PDF bereikbaar; maandvermelding is slechts indicatief, prijsformule en contractidentiteit niet gevalideerd"
+    },
+    "OCTA+ Boost Flex Gas": {
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9&ruw=1",
+      "tariefmaand_archief": "2026-12",
+      "status": "pdf_technisch_gecontroleerd",
+      "sha256": "928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9",
+      "pdf_bytes": 949694,
+      "hash_komt_overeen": true,
+      "maand_vermeld_in_pdf": true,
+      "maandprijs": {
+        "tariefmaand": "2026-12",
+        "status": "tariefkaart_maandprijs",
+        "gas_ct": 8.84
+      },
+      "reden": "PDF bereikbaar; maandvermelding is slechts indicatief, prijsformule en contractidentiteit niet gevalideerd"
+    }
+  }
+}
