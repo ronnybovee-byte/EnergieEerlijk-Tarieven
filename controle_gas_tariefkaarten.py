@@ -259,11 +259,11 @@ def main() -> int:
         except Exception as fout:
             fouten += 1
             print(f"FOUT bij {naam}: {fout}")
-    if fouten == 0:
+    if fouten == 0 and "--diagnose" not in sys.argv:
         schrijf_gevalideerde_gasformules(gevalideerd)
         print(f"JSON aangemaakt: {len(gevalideerd)} gevalideerde gasformules")
     else:
-        print("Geen nieuwe JSON aangemaakt wegens mislukte controles")
+        print("Geen nieuwe JSON aangemaakt: diagnosemodus of mislukte controles")
     print(
         f"\n{'MISLUKT' if fouten else 'GESLAAGD'}: "
         f"{len(GAS_CONTRACTEN) - fouten}/{len(GAS_CONTRACTEN)} PDF-controles uitgevoerd"

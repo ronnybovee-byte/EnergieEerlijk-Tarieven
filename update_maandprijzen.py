@@ -160,44 +160,76 @@ def hoofdprogramma():
             "CSV bevat niet exact de 14 verwachte contracten"
         )
 
+    huidige = TARIEFMAAND.strftime("%Y-%m")
+    maanden = {product.get("tariefmaand", "") for product in producten}
+    if len(maanden)!=1 or any(not re.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])", m) or m>huidige for m in maanden):
+        raise ValueError("Bestaande CSV heeft geen eenduidige geldige tariefmaand; niet overschreven")
+    if len(kolommen)!=18 or "overige_kosten_gevalideerd" not in kolommen or "overige_kosten_eur_incl_btw" not in kolommen:
+        raise ValueError("Onverwachte Android CSV-structuur; niet overschreven")
+
     nieuwe_prijzen = {}
     nieuwe_kosten = {}
     maandprijzen = {}
 
+    fouten = {}
+    maandfouten = {}
+    tariefmaand = TARIEFMAAND.strftime("%Y-%m")
     for product in producten:
         product_id = product["id"].strip()
         print(f"Tariefkaart controleren: {product_id}")
-
-        inhoud = download_pdf(product_id)
-        paginas = pdf_tekst(inhoud)
-
-        controleer_contract(paginas, product_id)
-        prijzen = lees_prijzen(inhoud, paginas, product_id)
-        maandprijs = lees_actuele_maandprijs(paginas[0], PRODUCTEN[product_id][0], TARIEFMAAND)
-        if maandprijs is not None:
+        try:
+            inhoud = download_pdf(product_id)
+            paginas = pdf_tekst(inhoud)
+            controleer_contract(paginas, product_id)
+        except Exception as fout:
+            fouten[product_id] = str(fout)
+            maandfouten[product_id] = str(fout)
+            print(f"NIET BESCHIKBAAR {product_id}: {fout}")
+            continue
+        try:
+            maandprijs = lees_actuele_maandprijs(paginas[0], PRODUCTEN[product_id][0], TARIEFMAAND)
+            if maandprijs is None:
+                raise ValueError("Geen ondubbelzinnige maandprijs")
+            if not all(bedrag(maandprijs[v]).is_finite() and bedrag(maandprijs[v]) >= 0
+                       for v in ("dag_ct", "nacht_ct")):
+                raise ValueError("Ongeldige maandprijs")
             maandprijzen[product_id] = maandprijs
+        except Exception as fout:
+            maandfouten[product_id] = str(fout)
+        try:
+            prijzen = lees_prijzen(inhoud, paginas, product_id)
+            gecontroleerd = {}
+            for veld in VELDEN:
+                waarde = bedrag(prijzen[veld])
+                if not waarde.is_finite() or waarde < 0:
+                    raise ValueError(f"Ongeldige prijs: {veld}")
+                gecontroleerd[veld] = waarde
+            kosten = overige_kosten(product_id, tariefmaand, inhoud, paginas)
+            if kosten[1] != "ja" or not bedrag(kosten[0]).is_finite() or bedrag(kosten[0]) < 0:
+                raise ValueError("Overige kosten niet gevalideerd")
+            nieuwe_prijzen[product_id] = gecontroleerd
+            nieuwe_kosten[product_id] = kosten
+        except Exception as fout:
+            fouten[product_id] = str(fout)
+            print(f"JAARSCENARIO GEBLOKKEERD {product_id}: {fout}")
 
-        gecontroleerd = {}
-
-        for veld in VELDEN:
-            if veld not in prijzen:
-                raise ValueError(
-                    f"Ontbrekende prijs bij {product_id}: {veld}"
-                )
-
-            waarde = bedrag(prijzen[veld])
-            if not isinstance(waarde, Decimal):
-                waarde = Decimal(str(waarde))
-
-            if not waarde.is_finite() or waarde < 0:
-                raise ValueError(
-                    f"Ongeldige prijs bij {product_id}: {veld}"
-                )
-
-            gecontroleerd[veld] = waarde
-
-        nieuwe_prijzen[product_id] = gecontroleerd
-        nieuwe_kosten[product_id] = overige_kosten(product_id, TARIEFMAAND.strftime("%Y-%m"), inhoud, paginas)
+    # Maandindicaties zijn aparte gegevens. Android eist daarentegen één
+    # coherente CSV-maand voor alle 14 jaarvergelijkingsscenario's.
+    schrijf_maandprijzen("actuele_maandtarieven.json", maandprijzen, huidige_maand=tariefmaand)
+    import json
+    from pathlib import Path
+    melding = {
+        "tariefmaand_gezocht": tariefmaand,
+        "maandprijzen_gecontroleerd": sorted(maandprijzen),
+        "jaarcontracten_gecontroleerd": sorted(nieuwe_prijzen),
+        "maandblokkades": maandfouten, "jaarblokkades": fouten,
+        "csv_vernieuwd_mogelijk": not fouten and len(nieuwe_prijzen)==14
+    }
+    Path("elektriciteit_workflow_status.json").write_text(json.dumps(melding, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    print(f"Maandprijzen {len(maandprijzen)}/14; jaarscenario's {len(nieuwe_prijzen)}/14")
+    if fouten or len(nieuwe_prijzen)!=14:
+        print("CSV volledig behouden met oorspronkelijke tariefmaand; geen gemengde maand.")
+        return False
 
     tariefmaand = TARIEFMAAND.strftime("%Y-%m")
     wijzigingen = 0
@@ -240,11 +272,9 @@ def hoofdprogramma():
     print(f"Tariefmaand: {tariefmaand}")
     print(f"Aantal wijzigingen: {wijzigingen}")
 
-    schrijf_maandprijzen("actuele_maandtarieven.json", maandprijzen)
-
     if wijzigingen == 0:
         print("Geen wijzigingen. CSV blijft ongewijzigd.")
-        return
+        return not maandfouten
 
     uitvoer = io.StringIO(newline="")
     schrijver = csv.DictWriter(
@@ -276,7 +306,8 @@ def hoofdprogramma():
             os.unlink(tijdelijk_pad)
 
     print("CSV succesvol bijgewerkt.")
+    return not maandfouten
 
 
 if __name__ == "__main__":
-    hoofdprogramma()
+    raise SystemExit(0 if hoofdprogramma() else 2)

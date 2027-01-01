@@ -56,7 +56,7 @@ def parse_month(s):
     return f'{int(m.group(2)):04d}-{MONTHS[m.group(1)]:02d}' if m else None
 
 
-def parse_index_tables(html, index, today, *, alle_tabellen_controleren=False):
+def parse_index_tables(html, index, today, *, alle_tabellen_controleren=False, wacht_op_vorige_maand=False):
     p = Tables(); p.feed(html)
     tables = []
     for table in p.tables:
@@ -95,9 +95,9 @@ def parse_index_tables(html, index, today, *, alle_tabellen_controleren=False):
                     or all(abs(result[k] - 10*v) <= 0.006 for k, v in table.items())):
                 raise ValueError("Tegenstrijdige ENGIE-tabel na eenheidscontrole")
     last=(today.replace(day=1)-dt.timedelta(days=1)).strftime('%Y-%m')
-    if last not in result: raise ValueError('Vorige maand ontbreekt')
+    if last not in result and not wacht_op_vorige_maand: raise ValueError('Vorige maand ontbreekt')
     cursor=dt.date(2026,7,1)
-    while cursor < today.replace(day=1):
+    while cursor < today.replace(day=1) and (not wacht_op_vorige_maand or cursor.strftime('%Y-%m') <= max(result)):
         if cursor.strftime('%Y-%m') not in result: raise ValueError('Historische maand ontbreekt: '+str(cursor))
         cursor=(cursor.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     return dict(sorted(result.items()))

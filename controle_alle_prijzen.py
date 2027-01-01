@@ -5,7 +5,8 @@ import re
 import urllib.parse
 import urllib.request
 from decimal import Decimal
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import json
 import pdfplumber
@@ -19,7 +20,7 @@ from lees_tariefkaart import (
 )
 
 CSV_PAD = "tariefkaart_scenarios_v120.csv"
-TARIEFMAAND = date.today().replace(day=1)
+TARIEFMAAND = datetime.now(ZoneInfo("Europe/Brussels")).date().replace(day=1)
 TARIEFDATUM = f"{TARIEFMAAND.day}/{TARIEFMAAND.month}/{TARIEFMAAND.year} 00:00:00"
 
 PRODUCTEN = {
@@ -64,13 +65,21 @@ def download_pdf(product_id):
         headers={"User-Agent": "Mozilla/5.0"},
     )
 
-    with urllib.request.urlopen(verzoek, timeout=45) as antwoord:
-        inhoud = antwoord.read(10_000_000)
-
-    if not inhoud.startswith(b"%PDF-"):
-        raise ValueError("Download is geen geldige PDF")
-
+    try:
+        with urllib.request.urlopen(verzoek, timeout=45) as antwoord:
+            inhoud = antwoord.read(15_000_001)
+        if not inhoud.startswith(b"%PDF-") or len(inhoud) > 15_000_000:
+            raise ValueError("Download is geen geldige PDF")
+        controleer_contract(pdf_tekst(inhoud), product_id)
+        return inhoud
+    except Exception as fout:
+        print(f"V-test {product_id}: {type(fout).__name__}: {fout}; probeer archief")
+    from tariefkaart_archief import download_archief
+    inhoud = download_archief(product_id, TARIEFMAAND.strftime("%Y-%m"))
+    controleer_contract(pdf_tekst(inhoud), product_id)
+    print(f"Archief {product_id}: contract en tariefmaand bevestigd")
     return inhoud
+
 
 
 def pdf_tekst(inhoud):

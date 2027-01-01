@@ -106,8 +106,8 @@ def main() -> None:
             or not isinstance(url, str)
             or not url.startswith("https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=")
         ):
-            formule["bron_url"] = None
-            formule["tariefmaand"] = None
+            # Een ontbrekende nieuwe kaart trekt een eerder bewezen bronmaand
+            # niet in. De actuele-vrijgave blijft uitgeschakeld.
             formule["geldigheid_status"] = "nog_te_bevestigen"
             formule["geldigheid_bewijs"] = "geen_gevalideerde_actuele_tariefkaart"
             formule["is_huidige_maand"] = False
@@ -120,28 +120,31 @@ def main() -> None:
             formule["geldigheid_status"] = "nog_te_bevestigen"
             continue
 
+        try:
+            tekst = lees_bron(naam, url, bron.get("sha256"))
+            maand, reden = vind_tariefmaand(tekst)
+            if maand != huidige_maand:
+                raise ValueError("Contractperiode niet bevestigd als huidige maand")
+        except Exception as fout:
+            formule["is_huidige_maand"] = False
+            formule["geldigheid_status"] = "nog_te_bevestigen"
+            formule["geldigheid_bewijs"] = "actuele_broncontrole_mislukt"
+            print(f"{naam}: {fout}; vorige formule en bronmaand behouden")
+            continue
+
         formule["index"] = actuele_formule["index"]
         formule["factor"] = actuele_formule["factor"]
         formule["toeslag"] = actuele_formule["toeslag"]
-
         formule["index_eenheid"] = bron.get("index_eenheid_verwacht")
-        formule["formule_uitkomst_eenheid"] = bron.get(
-            "formule_uitkomst_eenheid_verwacht"
-        )
+        formule["formule_uitkomst_eenheid"] = bron.get("formule_uitkomst_eenheid_verwacht")
         formule["index_omrekenfactor"] = bron.get("index_omrekenfactor")
-        formule["formule_eenheden_gevalideerd"] = (
-            bron.get("formule_eenheden_gevalideerd") is True
-        )
-        tekst = lees_bron(naam, url, bron.get("sha256"))
+        formule["formule_eenheden_gevalideerd"] = bron.get("formule_eenheden_gevalideerd") is True
         formule["pdf_sha256"] = bron["sha256"]
-        maand, reden = vind_tariefmaand(tekst)
         formule["bron_url"] = url
         formule["tariefmaand"] = maand
-        formule["geldigheid_status"] = (
-            "contractperiode_herkend" if maand else "nog_te_bevestigen"
-        )
+        formule["geldigheid_status"] = "contractperiode_herkend"
         formule["geldigheid_bewijs"] = reden
-        formule["is_huidige_maand"] = bool(maand and maand == huidige_maand)
+        formule["is_huidige_maand"] = True
         print(f"{naam}: maand={maand or 'onbekend'}, status={reden}")
 
     gegevens["laatst_gecontroleerd_utc"] = datetime.now(timezone.utc).isoformat()
