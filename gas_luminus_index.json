@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "bron": "Luminus indexen PDF",
-  "status": "INDEX_EN_FORWARD_UIT_PDF_GEVONDEN",
+  "status": "HISTORISCHE_PDF_GEEN_ACTUELE_INDEX",
   "voor_android_app": false,
   "geschikt_voor_automatische_jaarprijs": false,
-  "jaarprognose_gevalideerd": true,
+  "jaarprognose_gevalideerd": false,
   "bron_url": "https://www.luminus.be/api-next/download/?fileId=file-efb53fb5b8fb8ec2755d833c3f1eab46174850fa-pdf&openFile=true",
   "index": "TTF DAH M",
   "tariefmaand": "2026-12",
@@ -12,5 +12,6 @@
   "historische_waarde_eur_per_mwh": 88.933,
   "geschatte_jaarparameter_eur_per_mwh": 78.683,
   "bronbewijs_consistent": true,
-  "actueel_voor_huidige_maand": true
+  "actueel_voor_huidige_maand": false,
+  "reden": "PDF is niet van de huidige kalendermaand"
 }
