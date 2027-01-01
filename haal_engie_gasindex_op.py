@@ -56,69 +56,72 @@ def parse_month(s):
     return f'{int(m.group(2)):04d}-{MONTHS[m.group(1)]:02d}' if m else None
 
 
-def parse_number(s):
-    s = s.strip().replace('\xa0', '')
-    if not re.fullmatch(r'\d{1,3}(?:[.,]\d{1,4})?', s):
-        return None
-    n = float(s.replace(',', '.'))
-    return n if 1 <= n <= 1000 else None
-
+def parse_index_tables(html, index, today, *, alle_tabellen_controleren=False):
+    p = Tables(); p.feed(html)
+    tables = []
+    for table in p.tables:
+        for i, row in enumerate(table):
+            cols = [j for j,c in enumerate(row) if re.sub(r'[^a-z0-9]', '', c.lower()) in (index, 'waarde'+index)]
+            if len(cols)!=1: continue
+            col=cols[0]; values={}
+            # Some headers omit the leading month cell.
+            sample=next((r for r in table[i+1:] if r and parse_month(r[0])),None)
+            if sample and len(sample)==len(row)+1: col+=1
+            for r in table[i+1:]:
+                if len(r)<=col: continue
+                month=parse_month(r[0]); raw=r[col].strip().replace(',', '.')
+                if not month or month>=today.strftime('%Y-%m') or not re.fullmatch(r'-?\d+(?:\.\d+)?',raw): continue
+                v=float(raw)
+                if not -1000<=v<=2000: raise ValueError('Index buiten bereik')
+                if month in values and values[month]!=v: raise ValueError('Dubbele afwijkende maand')
+                values[month]=v
+            if values: tables.append(values)
+            break
+    # Require two independently displayed scales; no guessing from absolute prices.
+    candidates=[]
+    for a in tables:
+        for b in tables:
+            if a.keys()==b.keys() and len(a)>=5 and any(abs(v)>1 for v in a.values()) and all(abs(a[k]-10*b[k])<=0.006 for k in a):
+                candidates.append(a)
+    if not candidates or any(c!=candidates[0] for c in candidates): raise ValueError('Eenheden niet ondubbelzinnig bevestigd')
+    result=candidates[0]
+    if alle_tabellen_controleren:
+        # Gas behield al de eis dat alle relevante tabellen overeenstemmen.
+        # Controleer dit nu na schaalnormalisatie, ook voor responsieve subsets.
+        for table in tables:
+            if not set(table).issubset(result):
+                raise ValueError("ENGIE-tabel bevat niet onafhankelijk bevestigde maanden")
+            if not (all(abs(result[k] - v) <= 0.00001 for k, v in table.items())
+                    or all(abs(result[k] - 10*v) <= 0.006 for k, v in table.items())):
+                raise ValueError("Tegenstrijdige ENGIE-tabel na eenheidscontrole")
+    last=(today.replace(day=1)-dt.timedelta(days=1)).strftime('%Y-%m')
+    if last not in result: raise ValueError('Vorige maand ontbreekt')
+    cursor=dt.date(2026,7,1)
+    while cursor < today.replace(day=1):
+        if cursor.strftime('%Y-%m') not in result: raise ValueError('Historische maand ontbreekt: '+str(cursor))
+        cursor=(cursor.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+    return dict(sorted(result.items()))
 
 def parse_engie(html, today=None):
     today = today or dt.datetime.now(dt.timezone.utc).date()
-    p = Tables()
-    p.feed(html)
-    # ENGIE publiceert meerdere tabellen (o.a. responsive weergaven).
-    # Oktober 2026 blijft een historisch controleanker; nieuwe maanden zijn toegestaan.
-    valid_tables = []
-    for table in p.tables:
-        for hi, header in enumerate(table):
-            norm = [re.sub(r'[^a-z0-9]+', '', c.lower()) for c in header]
-            matches = [i for i, c in enumerate(norm) if c in ('ztpdam', 'waardeztpdam')]
-            if len(matches) != 1:
-                continue
-            col = matches[0]
-            grouped = {}
-            conflict = False
-            for row in table[hi + 1:]:
-                month = parse_month(row[0]) if row else None
-                if month is None or col >= len(row):
-                    continue
-                value = parse_number(row[col])
-                if value is None or month >= today.strftime('%Y-%m'):
-                    continue
-                if month in grouped and abs(grouped[month] - value) > 0.00001:
-                    conflict = True
-                    break
-                grouped[month] = value
-            if not conflict and grouped:
-                valid_tables.append(grouped)
-            break
-    if not valid_tables:
-        raise ValueError('Geen consistente ENGIE-tabel met juiste ZTP DAM-kolom')
-    # Alleen maanden accepteren waar alle bruikbare tabellen het over eens zijn.
-    grouped = {}
-    for month in set().union(*(t.keys() for t in valid_tables)):
-        values = [t[month] for t in valid_tables if month in t]
-        if max(values) - min(values) <= 0.00001:
-            grouped[month] = values[0]
-    if not grouped:
-        raise ValueError('Geen onderling consistente ENGIE-maandwaarden')
-    # November 2026 test reference: historical October 2026 must match the tariff card.
-    if '2026-10' in grouped and abs(grouped['2026-10'] - 85.777) > 0.002:
-        raise ValueError('ENGIE oktober 2026 wijkt af van gecontroleerde tariefkaart')
+    # Beide weergaven moeten in verhouding 10:1 overeenkomen (EUR/MWh versus c/kWh).
+    # Identieke tabellen op zichzelf bewijzen geen eenheid.
+    grouped = parse_index_tables(html, "ztpdam", today, alle_tabellen_controleren=True)
+    if any(not 1 <= value <= 1000 for value in grouped.values()):
+        raise ValueError("ENGIE gasindex buiten toegelaten bereik")
+    if "2026-10" in grouped and abs(grouped["2026-10"] - 85.777) > 0.002:
+        raise ValueError("ENGIE oktober 2026 wijkt af van gecontroleerde tariefkaart")
     last = max(grouped)
-    # Een oude publicatie mag nooit stilzwijgend als actuele index gelden.
-    last_complete = (today.replace(day=1) - dt.timedelta(days=1)).strftime('%Y-%m')
+    last_complete = (today.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
     if last != last_complete:
-        raise ValueError('ENGIE-index van de vorige volledige maand ontbreekt')
-    return {'status': 'HISTORISCHE_INDEX_GEVONDEN', 'bron_url': URL,
-            'index': 'ZTPDAM (Heren)', 'index_definitie': 'ZTP DAM',
-            'laatste_volledige_maand': last, 'waarde_eur_per_mwh': grouped[last],
-            'waarde_ct_per_kwh': round(grouped[last] / 10, 6),
-            'aantal_historische_maanden': len(grouped),
-            'jaarprognose_gevalideerd': False,
-            'geschikt_voor_automatische_jaarprijs': False}
+        raise ValueError("ENGIE-index van de vorige volledige maand ontbreekt")
+    return {"status": "HISTORISCHE_INDEX_GEVONDEN", "bron_url": URL,
+            "index": "ZTPDAM (Heren)", "index_definitie": "ZTP DAM",
+            "laatste_volledige_maand": last, "waarde_eur_per_mwh": grouped[last],
+            "waarde_ct_per_kwh": round(grouped[last] / 10, 6),
+            "aantal_historische_maanden": len(grouped),
+            "jaarprognose_gevalideerd": False,
+            "geschikt_voor_automatische_jaarprijs": False}
 
 
 def main():

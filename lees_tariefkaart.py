@@ -364,10 +364,73 @@ def lees_actuele_maandprijs(tekst, contract, tariefmaand, gas=False):
     return rij
 
 
-def schrijf_maandprijzen(pad, contracten):
+def schrijf_maandprijzen(pad, contracten, *, huidige_maand=None):
+    """Bewaar de laatst geldige maandprijs per contract, uitsluitend voor weergave.
+
+    Een lege bron of ongeldige nieuwe rij is geen intrekking van een historische
+    prijs. Behoud de oorspronkelijke tariefmaand; geen jaarprijsvrijgave.
+    """
     import json
+    import math
+    from datetime import datetime
     from pathlib import Path
+    from zoneinfo import ZoneInfo
     doel = Path(pad)
+    huidige_maand = huidige_maand or datetime.now(ZoneInfo("Europe/Brussels")).strftime("%Y-%m")
+    gas = doel.name == "actuele_gasmaandtarieven.json"
+    velden = ("gas_ct",) if gas else ("dag_ct", "nacht_ct")
+    maandpatroon = r"20\d{2}-(0[1-9]|1[0-2])"
+
+    def geldig(naam, rij):
+        if not isinstance(naam, str) or not naam.strip() or not isinstance(rij, dict):
+            return False
+        maand = rij.get("tariefmaand")
+        status = rij.get("status")
+        if not isinstance(maand, str) or not re.fullmatch(maandpatroon, maand) or maand > huidige_maand:
+            return False
+        if status not in ("tariefkaart_maandprijs", "voorlopige_indexprijs"):
+            return False
+        if status == "voorlopige_indexprijs":
+            indexmaand = rij.get("indexmaand")
+            if not isinstance(indexmaand, str) or not re.fullmatch(maandpatroon, indexmaand) or indexmaand > maand:
+                return False
+        return all(type(rij.get(v)) in (int, float) and math.isfinite(rij[v]) and rij[v] >= 0 for v in velden)
+
+    if not isinstance(contracten, dict):
+        raise ValueError("Maandprijsbron moet contracten als object bevatten")
+    if not re.fullmatch(maandpatroon, huidige_maand):
+        raise ValueError("Ongeldige huidige maand")
+
+    oud = {}
+    if doel.exists():
+        bestaande = json.loads(doel.read_text(encoding="utf-8"))
+        if not isinstance(bestaande, dict) or bestaande.get("schema_version") != 1 or not isinstance(bestaande.get("contracten"), dict):
+            raise ValueError("Onbekend formaat bestaande maandprijzen; niet overschreven")
+        oud = bestaande["contracten"]
+        # Bij beschadiging stoppen, niet ongemerkt een deel van een oude cache verliezen.
+        if any(not geldig(naam, rij) for naam, rij in oud.items()):
+            raise ValueError("Ongeldige bestaande maandprijs; bestand niet overschreven")
+
+    resultaat = dict(oud)
+    for naam, rij in contracten.items():
+        if not geldig(naam, rij):
+            print(f"Maandprijs {naam}: ongeldige nieuwe rij genegeerd")
+            continue
+        vorige = resultaat.get(naam)
+        if vorige:
+            if rij["tariefmaand"] < vorige["tariefmaand"]:
+                continue
+            if (rij["tariefmaand"] == vorige["tariefmaand"]
+                    and vorige["status"] == "tariefkaart_maandprijs"
+                    and rij["status"] == "voorlopige_indexprijs"):
+                continue
+        resultaat[naam] = rij
+
+    if resultaat == oud:
+        print(f"{doel.name}: geen nieuwe geldige maandprijzen; bestaand bestand ongewijzigd ({len(oud)} contracten)")
+        return
     tijdelijk = doel.with_suffix(".json.tmp")
-    tijdelijk.write_text(json.dumps({"schema_version": 1, "contracten": contracten}, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tijdelijk.write_text(json.dumps({"schema_version": 1, "contracten": resultaat},
+                                   ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tijdelijk.replace(doel)
+    print(f"{doel.name}: {len(resultaat)} contracten bewaard; tariefmaand blijft per contract zichtbaar")
