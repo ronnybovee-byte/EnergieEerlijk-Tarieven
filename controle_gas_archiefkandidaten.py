@@ -2,7 +2,7 @@
 """Controleer gevonden gasarchief-PDF's zonder gevalideerde formules te wijzigen.
 
 Leest gas_gevonden_tariefkaarten.json en gas_gevalideerde_formules.json.
-Schrijft uitsluitend gas_archief_validatie.json. Vereist requests en pymupdf.
+Schrijft gas_archief_validatie.json en afzonderlijke maandprijsindicaties. Vereist requests en pymupdf.
 """
 from lees_tariefkaart import lees_actuele_maandprijs, schrijf_maandprijzen
 from datetime import date
@@ -61,9 +61,13 @@ def controleer_pdf(url, maand, sessie, naam=None):
         resultaat['maand_vermeld_in_pdf'] = bool(re.search(
             rf'\b{maandnaam}\s+{jaar}\b|\b{maandnummer}[/-]{jaar}\b',
             tekst, re.IGNORECASE))
-        if naam and sha == expected_hash and maand == date.today().strftime('%Y-%m'):
+        # Afzonderlijke maandprijs mag historisch zijn, mits hash en maand kloppen.
+        # De jaarprijsvalidatie in de andere scripts blijft strikt op huidige maand.
+        if (naam and sha == expected_hash and resultaat['maand_vermeld_in_pdf']
+                and maand <= date.today().strftime('%Y-%m')):
             with pdfplumber.open(BytesIO(data)) as pdf:
-                prijs = lees_actuele_maandprijs(pdf.pages[0].extract_text() or '', naam, date.today(), gas=True)
+                prijs = lees_actuele_maandprijs(pdf.pages[0].extract_text() or '', naam,
+                                                date.fromisoformat(maand + '-01'), gas=True)
             if prijs is not None:
                 resultaat['maandprijs'] = prijs
         resultaat['status'] = ('pdf_technisch_gecontroleerd'  if resultaat['hash_komt_overeen']
