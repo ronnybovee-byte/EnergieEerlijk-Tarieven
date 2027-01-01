@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "contracten": {
+    "ENGIE Flow Gas": {
+      "referentiemaand": "2026-12",
+      "publicatie": {
+        "persoonlijke_index_vrijgegeven": true,
+        "rechtstreekse_energieprijs_gevalideerd": false,
+        "geschatte_energieprijs_ct_per_kwh_incl_btw": null,
+        "berekeningsmethode": "indexformule",
+        "bestaande_contractselectie": true,
+        "strijdige_contractvoorwaarden": [],
+        "historische_indexbron_gecontroleerd": true,
+        "jaarprognose_gevalideerd": true,
+        "formule_gecontroleerd": true,
+        "geschikt_voor_automatische_jaarprijs": true,
+        "blokkades": []
+      },
+      "indexbron": {
+        "status": "HISTORISCHE_EN_FORWARD_BRONWAARDEN_GECONTROLEERD",
+        "index": "ZTPDAM (Heren)",
+        "historische_indexmaand": "2026-11",
+        "historische_waarde_eur_per_mwh": 89.427,
+        "geschatte_jaarparameter_eur_per_mwh": 78.6723,
+        "herkomst_jaarparameter": "gas_indexwaarden_bewijs.json",
+        "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+        "jaarprognose_gevalideerd": true,
+        "jaarparameter_bronbewijs": {
+          "bron": "gas_indexwaarden_bewijs.json",
+          "tariefmaand": "2026-12",
+          "bronbewijs_consistent": true
+        },
+        "geschikt_voor_automatische_jaarprijs": false,
+        "blokkades": [],
+        "actueel_voor_huidige_maand": true
+      }
+    }
+  }
+}
