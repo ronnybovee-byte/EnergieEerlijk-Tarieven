@@ -1,0 +1,20 @@
+{
+  "EPEXDAM": {
+    "laatste_gevalideerde_maand": "2026-11",
+    "verwachte_maand": "2026-12",
+    "beschikbaar": false,
+    "fout": null
+  },
+  "ZTPDAM_HEREN": {
+    "laatste_gevalideerde_maand": "2026-11",
+    "verwachte_maand": "2026-12",
+    "beschikbaar": false,
+    "fout": null
+  },
+  "EPEXDAM_AFNAME_JAAR": {
+    "laatste_gevalideerde_maand": "2026-12",
+    "verwachte_maand": "2027-01",
+    "beschikbaar": false,
+    "fout": "ValueError: Geen unieke archiefkaart 10667 2027-01"
+  }
+}
