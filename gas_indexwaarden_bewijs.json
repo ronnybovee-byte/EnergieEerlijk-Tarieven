@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2027-01-01T10:49:30.661028+00:00",
+  "gegenereerd_op_utc": "2027-01-01T11:12:21.029476+00:00",
   "bron": "gas_archiefformules_vergelijking.json",
   "status": "INDEX_BEWIJS_GEEN_PRIJSVALIDATIE",
   "voor_android_app": false,
   "waarschuwing": "Indexregels zijn bronbewijs; niet automatisch bruikbaar voor jaarprijs of Android.",
   "contracten": {
     "Ecofix Flexy Online": {
-      "tariefmaand": null,
+      "tariefmaand": "2026-12",
       "status": "NIET_GEVERIFIEERD",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -16,7 +16,7 @@
       "reden": "formule_niet_goedgekeurd"
     },
     "TotalEnergies myEssential Variabel Gas": {
-      "tariefmaand": null,
+      "tariefmaand": "2026-12",
       "status": "NIET_GEVERIFIEERD",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -25,7 +25,7 @@
       "reden": "formule_niet_goedgekeurd"
     },
     "Luminus BasicFlex Online Gas": {
-      "tariefmaand": null,
+      "tariefmaand": "2026-12",
       "status": "NIET_GEVERIFIEERD",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -34,7 +34,7 @@
       "reden": "formule_niet_goedgekeurd"
     },
     "ENGIE Flow Gas": {
-      "tariefmaand": null,
+      "tariefmaand": "2026-12",
       "status": "NIET_GEVERIFIEERD",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,
@@ -43,7 +43,7 @@
       "reden": "formule_niet_goedgekeurd"
     },
     "OCTA+ Boost Flex Gas": {
-      "tariefmaand": null,
+      "tariefmaand": "2026-12",
       "status": "NIET_GEVERIFIEERD",
       "indexwaarde_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false,

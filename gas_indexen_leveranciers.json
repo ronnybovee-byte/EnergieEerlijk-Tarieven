@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2027-01-01T10:49:30.834212+00:00",
+  "gegenereerd_op_utc": "2027-01-01T11:12:21.248204+00:00",
   "voor_android_app": false,
   "status": "HISTORISCHE_BRONCONTROLE_GEEN_JAARPRIJS",
   "contracten": {
@@ -8,7 +8,7 @@
       "status": "BRONFORMAAT_OF_WAARDE_NOG_NIET_GEVALIDEERD",
       "bron_url": "https://www.engie.be/nl/energie/elektriciteit-gas/prijzen-voorwaarden/indexatieparameters/indexatieparameters-gas",
       "index": "ZTPDAM (Heren)",
-      "reden": "ValueError: Geen onderling consistente ENGIE-maandwaarden",
+      "reden": "ValueError: Vorige maand ontbreekt",
       "jaarprognose_gevalideerd": false,
       "geschikt_voor_automatische_jaarprijs": false
     },

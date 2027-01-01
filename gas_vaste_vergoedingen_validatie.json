@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2027-01-01T10:49:30.387543+00:00",
+  "gegenereerd_op_utc": "2027-01-01T11:12:20.659982+00:00",
   "bron": "gas_vaste_vergoeding_kandidaten.json",
   "referentiemaand": "2027-01",
   "status": "VASTE_VERGOEDING_BEWIJSCONTROLE_GEEN_JAARPRIJZEN",
@@ -14,7 +14,7 @@
       "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [],
       "pdf_sha256": null,
-      "pdf_url": null,
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
@@ -65,7 +65,7 @@
       "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [],
       "pdf_sha256": null,
-      "pdf_url": null,
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
@@ -116,7 +116,7 @@
       "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [],
       "pdf_sha256": null,
-      "pdf_url": null,
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
@@ -167,7 +167,7 @@
       "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [],
       "pdf_sha256": null,
-      "pdf_url": null,
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",
@@ -218,7 +218,7 @@
       "overige_kosten_gevalideerd": false,
       "overige_kosten_classificatie": [],
       "pdf_sha256": null,
-      "pdf_url": null,
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9&ruw=1",
       "voorwaarden_bronregels": [],
       "geschiktheid": {
         "domiciliering_verplicht": "onbekend",

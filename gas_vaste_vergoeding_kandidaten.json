@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "gegenereerd_op_utc": "2027-01-01T10:49:30.115806+00:00",
+  "gegenereerd_op_utc": "2027-01-01T11:12:20.295955+00:00",
   "status": "PDF_TABEL_EN_TEKST_KANDIDATEN_GEEN_AUTOMATISCHE_GOEDKEURING",
   "voor_android_app": false,
   "waarschuwing": "Tabelkandidaten, btw en voorwaarden blijven handmatig te valideren.",
@@ -8,8 +8,8 @@
     "Ecofix Flexy Online": {
       "status": "handmatige_controle_nodig",
       "vaste_vergoeding_gevalideerd": false,
-      "tariefmaand": null,
-      "pdf_url": null,
+      "tariefmaand": "2026-12",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=bea00f1eae27f5c79eb9df38d0765750e90166724b82f27dabdf072c914081bd&ruw=1",
       "kandidaten": [],
       "btw_bronregels": [],
       "voorwaarden_bronregels": [],
@@ -30,8 +30,8 @@
     "TotalEnergies myEssential Variabel Gas": {
       "status": "handmatige_controle_nodig",
       "vaste_vergoeding_gevalideerd": false,
-      "tariefmaand": null,
-      "pdf_url": null,
+      "tariefmaand": "2026-12",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=1f879919367741c68120be444497a3434156c3ce0e04c612bc539b5212b8544a&ruw=1",
       "kandidaten": [],
       "btw_bronregels": [],
       "voorwaarden_bronregels": [],
@@ -52,8 +52,8 @@
     "Luminus BasicFlex Online Gas": {
       "status": "handmatige_controle_nodig",
       "vaste_vergoeding_gevalideerd": false,
-      "tariefmaand": null,
-      "pdf_url": null,
+      "tariefmaand": "2026-12",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=74efb227bc216f476cfc88aa89c8d776063435f4b3450f569ef289c03ef6a6cf&ruw=1",
       "kandidaten": [],
       "btw_bronregels": [],
       "voorwaarden_bronregels": [],
@@ -74,8 +74,8 @@
     "ENGIE Flow Gas": {
       "status": "handmatige_controle_nodig",
       "vaste_vergoeding_gevalideerd": false,
-      "tariefmaand": null,
-      "pdf_url": null,
+      "tariefmaand": "2026-12",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4&ruw=1",
       "kandidaten": [],
       "btw_bronregels": [],
       "voorwaarden_bronregels": [],
@@ -96,8 +96,8 @@
     "OCTA+ Boost Flex Gas": {
       "status": "handmatige_controle_nodig",
       "vaste_vergoeding_gevalideerd": false,
-      "tariefmaand": null,
-      "pdf_url": null,
+      "tariefmaand": "2026-12",
+      "pdf_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=928d108429ba12ddd99bcb134e0ae490c0d67de7819bc9a42b1d1e0faccdcbe9&ruw=1",
       "kandidaten": [],
       "btw_bronregels": [],
       "voorwaarden_bronregels": [],

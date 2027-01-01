@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "gegenereerd_op_utc": "2027-01-01T10:49:39.042222+00:00",
+  "gegenereerd_op_utc": "2027-01-01T11:12:28.615514+00:00",
   "bron": "gas_archiefformules_vergelijking.json",
   "aanvullende_bronnen": [
     "gas_vaste_vergoedingen_validatie.json",
