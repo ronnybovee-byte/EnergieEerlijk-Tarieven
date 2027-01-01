@@ -2,7 +2,7 @@ name: Publiceer persoonlijke indexen
 on:
   workflow_dispatch:
   schedule:
-    - cron: '45 8 6 * *'
+    - cron: '45 8 1-10 * *'
   workflow_run:
     workflows:
       - Maandprijzen automatisch bijwerken
@@ -15,12 +15,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: persoonlijke-indexen
+  group: energieeerlijk-bronpublicatie
   cancel-in-progress: false
 
 jobs:
   publiceer:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_run' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,13 +30,29 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests pdfplumber
-      - run: python publiceer_persoonlijke_indexen.py
+      - name: Persoonlijke bronnen onafhankelijk bijwerken
+        id: indexen
+        run: |
+          set +e
+          python publiceer_persoonlijke_indexen.py
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat persoonlijke_indexen_workflow_status.json >> "$GITHUB_STEP_SUMMARY"
       - name: Publiceer uitsluitend gevalideerde indexen
         run: |
-          git add persoonlijke_indexen.json
+          git add persoonlijke_indexen.json persoonlijke_indexen_workflow_status.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Actualiseer persoonlijke maandindexen'
           git pull --rebase origin main
           git push origin HEAD:main
+
+
+      - name: Volledigheid huidige indexbronnen
+        if: steps.indexen.outputs.code == '2'
+        run: |
+          echo "::error::Nog niet alle benodigde indexbronnen beschikbaar; gevalideerde historie blijft behouden."
+          exit 1

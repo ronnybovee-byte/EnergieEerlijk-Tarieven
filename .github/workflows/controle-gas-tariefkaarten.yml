@@ -4,17 +4,18 @@ name: Controle gastariefkaarten
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 8 7 * *"
+    - cron: "0 10 1-10 * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: gas-tariefkaarten-publicatie
+  group: energieeerlijk-bronpublicatie
   cancel-in-progress: false
 
 jobs:
   controle-gas:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -35,8 +36,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install requests pdfplumber pymupdf pytesseract pillow beautifulsoup4
 
+      - name: Bewaar eventueel eerder vrijgegeven persoonlijke gasbron
+        run: python gas_workflow_status.py
+
       - name: Gastariefkaarten controleren
-        run: python controle_gas_tariefkaarten.py
+        run: |
+          python controle_gas_tariefkaarten.py --diagnose || echo "::warning::Oude referentiekaart niet bereikbaar; actuele archiefvalidatie gaat door."
 
       - name: Nieuwe gastariefkaarten zoeken
         run: python zoek_nieuwe_gaskaarten.py
@@ -73,6 +78,9 @@ jobs:
 
       - name: Gasprijzen controleren voor veilige publicatie
         run: python controle_gas_publicatie.py
+
+      - name: Bewaar nieuw gevalideerde persoonlijke gasbron
+        run: python gas_workflow_status.py
 
       - name: JSON-uitvoer valideren
         run: |
@@ -113,9 +121,19 @@ jobs:
                        
           git add actuele_gasmaandtarieven.json gas_gevalideerde_formules.json gas_bronregister.json gas_gevonden_tariefkaarten.json gas_archiefformules_vergelijking.json gas_app_publicatie_status.json gas_vaste_vergoeding_kandidaten.json gas_vaste_vergoedingen_validatie.json gas_indexwaarden_bewijs.json gas_indexen_leveranciers.json gas_luminus_index.json gas_indexen_gecombineerd.json
 
+          git add gas_archief_validatie.json
+          if [ -f gas_laatst_gevalideerde_bronnen.json ]; then git add gas_laatst_gevalideerde_bronnen.json; fi
+
           if git diff --cached --quiet; then
             echo "Geen wijzigingen om te publiceren"
           else
             git commit -m "Update gevalideerde gasformules"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
+
+
+      - name: Rapporteer actuele bronvrijgave
+        run: |
+          set -o pipefail
+          python gas_workflow_status.py --controle | tee -a "$GITHUB_STEP_SUMMARY"

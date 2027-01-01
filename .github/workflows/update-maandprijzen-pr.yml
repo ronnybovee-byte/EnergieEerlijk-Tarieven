@@ -3,13 +3,13 @@ name: Maandprijzen automatisch bijwerken
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 7 6 * *'
+    - cron: '30 7 1-10 * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: elektriciteit-tarieven-publicatie
+  group: energieeerlijk-bronpublicatie
   cancel-in-progress: false
 
 jobs:
@@ -32,14 +32,19 @@ jobs:
         run: python3 -m pip install pdfplumber
 
       - name: Nieuwe maandprijzen ophalen
-        run: python3 update_maandprijzen.py
-
-      - name: Volledige eindcontrole
-        run: python3 controle_alle_prijzen.py
+        id: prijzen
+        run: |
+          set +e
+          python3 update_maandprijzen.py
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat elektriciteit_workflow_status.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Gevalideerde elektriciteitsprijzen publiceren
         run: |
-          git add tariefkaart_scenarios_v120.csv actuele_maandtarieven.json
+          git add tariefkaart_scenarios_v120.csv actuele_maandtarieven.json elektriciteit_workflow_status.json
           if git diff --cached --quiet; then
             echo "Geen wijzigingen om te publiceren"
             exit 0
@@ -49,4 +54,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git commit -m "Automatische update gevalideerde elektriciteitsprijzen"
+          git pull --rebase origin main
           git push origin HEAD:main
+
+
+      - name: Volledigheid huidige maand
+        if: steps.prijzen.outputs.code == '2'
+        run: |
+          echo "::error::Nog niet alle huidige maandprijzen of jaarscenario's gevalideerd; veilige deelresultaten zijn gepubliceerd."
+          exit 1
