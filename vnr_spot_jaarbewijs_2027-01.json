@@ -1,0 +1,14 @@
+{
+  "maand": "2027-01",
+  "horizon": "2027-01/2027-12",
+  "eenheid": "EUR/MWh excl. btw",
+  "type": "spot_maandrekenkundig_jaarparameter",
+  "bron_url": "https://assets.vlaamsenutsregulator.be/2026-12/Energieprijscurves%202027-01.xlsx",
+  "sha256": "e4664c1ec5cff49129fdc650aba57bd4cb00aeef1b0b7e22bc5b0f6fd6cfb859",
+  "werkblad": "SPOT_waardes",
+  "waarden": {
+    "elektriciteit_afname": "136.42103",
+    "gas_ttf": "60.00301",
+    "gas_ztp": "60.09788"
+  }
+}

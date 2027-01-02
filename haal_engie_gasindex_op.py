@@ -102,20 +102,27 @@ def parse_index_tables(html, index, today, *, alle_tabellen_controleren=False, w
         cursor=(cursor.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     return dict(sorted(result.items()))
 
-def parse_engie(html, today=None):
+def parse_engie(html, today=None, *, wacht_op_vorige_maand=False):
     today = today or dt.datetime.now(dt.timezone.utc).date()
     # Beide weergaven moeten in verhouding 10:1 overeenkomen (EUR/MWh versus c/kWh).
     # Identieke tabellen op zichzelf bewijzen geen eenheid.
-    grouped = parse_index_tables(html, "ztpdam", today, alle_tabellen_controleren=True)
+    grouped = parse_index_tables(html, "ztpdam", today, alle_tabellen_controleren=True,
+                                 wacht_op_vorige_maand=wacht_op_vorige_maand)
     if any(not 1 <= value <= 1000 for value in grouped.values()):
         raise ValueError("ENGIE gasindex buiten toegelaten bereik")
     if "2026-10" in grouped and abs(grouped["2026-10"] - 85.777) > 0.002:
         raise ValueError("ENGIE oktober 2026 wijkt af van gecontroleerde tariefkaart")
     last = max(grouped)
     last_complete = (today.replace(day=1) - dt.timedelta(days=1)).strftime("%Y-%m")
-    if last != last_complete:
+    if last != last_complete and not wacht_op_vorige_maand:
         raise ValueError("ENGIE-index van de vorige volledige maand ontbreekt")
-    return {"status": "HISTORISCHE_INDEX_GEVONDEN", "bron_url": URL,
+    # Keep the actual last confirmed value explicitly dated. The downstream
+    # combiner only accepts HISTORISCHE_INDEX_GEVONDEN as current evidence.
+    status = ("HISTORISCHE_INDEX_GEVONDEN" if last == last_complete else
+              "WACHT_OP_DEFINITIEVE_MAANDINDEX")
+    return {"status": status, "bron_url": URL,
+            "verwachte_indexmaand": last_complete,
+            "definitieve_vorige_maand_beschikbaar": last == last_complete,
             "index": "ZTPDAM (Heren)", "index_definitie": "ZTP DAM",
             "laatste_volledige_maand": last, "waarde_eur_per_mwh": grouped[last],
             "waarde_ct_per_kwh": round(grouped[last] / 10, 6),
@@ -135,7 +142,9 @@ def main():
         r.raise_for_status()
         if 'html' not in r.headers.get('Content-Type', '').lower():
             raise ValueError('ENGIE-bron is geen HTML')
-        entry = parse_engie(r.text)
+        from zoneinfo import ZoneInfo
+        entry = parse_engie(r.text, dt.datetime.now(ZoneInfo("Europe/Brussels")).date(),
+                            wacht_op_vorige_maand=True)
     except (requests.RequestException, ValueError) as exc:
         entry = {'status': 'BRONFORMAAT_OF_WAARDE_NOG_NIET_GEVALIDEERD',
                  'bron_url': URL, 'index': 'ZTPDAM (Heren)',

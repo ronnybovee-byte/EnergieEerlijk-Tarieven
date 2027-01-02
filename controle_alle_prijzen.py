@@ -52,6 +52,16 @@ def bedrag(waarde):
     return Decimal(str(waarde).strip().replace(",", "."))
 
 
+def controleer_download(inhoud, product_id):
+    # De nieuwe PDF-koppen verschillen per leverancier. Controleer het volledige
+    # document, niet een los maandwoord of de oude contractnaam.
+    if TARIEFMAAND.year >= 2027:
+        from tariefkaart_2027 import lees
+        lees(inhoud, product_id, TARIEFMAAND)
+    else:
+        controleer_contract(pdf_tekst(inhoud), product_id)
+
+
 def download_pdf(product_id):
     basis = "https://www.vtest.be/Profile/DownloadTariffCard"
 
@@ -68,15 +78,15 @@ def download_pdf(product_id):
     try:
         with urllib.request.urlopen(verzoek, timeout=45) as antwoord:
             inhoud = antwoord.read(15_000_001)
-        if not inhoud.startswith(b"%PDF-") or len(inhoud) > 15_000_000:
+        if not inhoud.startswith((b"%PDF-", b"\xef\xbb\xbf%PDF-")) or len(inhoud) > 15_000_000:
             raise ValueError("Download is geen geldige PDF")
-        controleer_contract(pdf_tekst(inhoud), product_id)
+        controleer_download(inhoud, product_id)
         return inhoud
     except Exception as fout:
         print(f"V-test {product_id}: {type(fout).__name__}: {fout}; probeer archief")
     from tariefkaart_archief import download_archief
     inhoud = download_archief(product_id, TARIEFMAAND.strftime("%Y-%m"))
-    controleer_contract(pdf_tekst(inhoud), product_id)
+    controleer_download(inhoud, product_id)
     print(f"Archief {product_id}: contract en tariefmaand bevestigd")
     return inhoud
 
@@ -278,11 +288,17 @@ def controleer_product(product):
     print(f"CONTROLE: {product_id} - {leverancier} - {contract}")
 
     inhoud = download_pdf(product_id)
-    paginas = pdf_tekst(inhoud)
-
-    controleer_contract(paginas, product_id)
-
-    prijzen = lees_prijzen(inhoud, paginas, product_id)
+    if TARIEFMAAND.year >= 2027:
+        from jaarprijs_kostenbewijs_2027 import beoordeel
+        prijzen = beoordeel(inhoud, product_id, TARIEFMAAND)
+        if product.get("groen_wkk_behandeling") != prijzen["groen_wkk_behandeling"]:
+            raise ValueError("CSV groen/WKK-behandeling wijkt af")
+        if bedrag(product["overige_kosten_eur_incl_btw"]) != bedrag(prijzen["overige_kosten_eur_incl_btw"]):
+            raise ValueError("CSV overige kosten wijken af")
+    else:
+        paginas = pdf_tekst(inhoud)
+        controleer_contract(paginas, product_id)
+        prijzen = lees_prijzen(inhoud, paginas, product_id)
 
     if product.get("tariefmaand", "").strip() != TARIEFMAAND.strftime("%Y-%m"):
         raise ValueError(f"CSV-tariefmaand onjuist: {product_id}")
@@ -427,7 +443,8 @@ def bereken_jaarprijzen(producten):
     print(f"Nettarieven Fluvius Antwerpen: {jaar}")
     print(f"Nettarieven incl. btw: EUR {netkosten:.2f}")
 
-    accijnzen = totaal_kwh * 0.044732
+    from jaarprijs_kostenbewijs_2027 import bijzondere_accijns_incl_btw
+    accijnzen = totaal_kwh * float(bijzondere_accijns_incl_btw(TARIEFMAAND.year))
 
     print()
     print("JAARPRIJSBEREKENING - 14 CONTRACTEN")

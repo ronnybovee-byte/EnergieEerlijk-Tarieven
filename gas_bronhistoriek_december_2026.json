@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "archiefbestand": "EnergieEerlijk-Tarieven-main (1).zip",
+  "archief_sha256": "ed5d04fea4a420bb0549327933a1efb9ccd82030329a53e07c4f15dc3755c6d9",
+  "publicatie": {
+    "schema_version": 1,
+    "gegenereerd_op_utc": "2026-12-07T13:58:01.940257+00:00",
+    "bron": "gas_archiefformules_vergelijking.json",
+    "aanvullende_bronnen": [
+      "gas_vaste_vergoedingen_validatie.json",
+      "gas_indexen_gecombineerd.json",
+      "gas_bronregister.json",
+      "gas_indexwaarden_bewijs.json"
+    ],
+    "status": "BRONVRIJGAVE",
+    "referentiemaand": "2026-12",
+    "kostenberekening": "Android",
+    "voor_android_app": true,
+    "contracten": {
+      "ENGIE Flow Gas": {
+        "persoonlijke_index_vrijgegeven": true,
+        "rechtstreekse_energieprijs_gevalideerd": false,
+        "geschatte_energieprijs_ct_per_kwh_incl_btw": null,
+        "berekeningsmethode": "indexformule",
+        "bestaande_contractselectie": true,
+        "strijdige_contractvoorwaarden": [],
+        "historische_indexbron_gecontroleerd": true,
+        "jaarprognose_gevalideerd": true,
+        "formule_gecontroleerd": true,
+        "geschikt_voor_automatische_jaarprijs": true,
+        "blokkades": []
+      }
+    }
+  },
+  "indexbron": {
+    "schema_version": 1,
+    "gegenereerd_op_utc": "2026-12-07T13:57:50.249373+00:00",
+    "status": "GECOMBINEERDE_BRONGEGEVENS_GEEN_JAARPRIJSVALIDATIE",
+    "voor_android_app": false,
+    "geschikt_voor_automatische_jaarprijs": false,
+    "bronnen": [
+      "gas_indexen_leveranciers.json",
+      "gas_luminus_index.json",
+      "gas_indexwaarden_bewijs.json"
+    ],
+    "contracten": {
+      "ENGIE Flow Gas": {
+        "status": "HISTORISCHE_EN_FORWARD_BRONWAARDEN_GECONTROLEERD",
+        "index": "ZTPDAM (Heren)",
+        "historische_indexmaand": "2026-11",
+        "historische_waarde_eur_per_mwh": 89.427,
+        "geschatte_jaarparameter_eur_per_mwh": 78.6723,
+        "herkomst_jaarparameter": "gas_indexwaarden_bewijs.json",
+        "bron_url": "https://energieplatform-vlaanderen.be/tariefkaartarchief?pdf=e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+        "jaarprognose_gevalideerd": true,
+        "jaarparameter_bronbewijs": {
+          "bron": "gas_indexwaarden_bewijs.json",
+          "tariefmaand": "2026-12",
+          "bronbewijs_consistent": true
+        },
+        "geschikt_voor_automatische_jaarprijs": false,
+        "blokkades": [],
+        "actueel_voor_huidige_maand": true
+      }
+    },
+    "alle_broncontroles_geslaagd": true,
+    "huidige_kalendermaand_utc": "2026-12",
+    "actueel_voor_huidige_maand": true,
+    "waarschuwing": "Bronindexen zijn geen volledige jaarprijzen; tariefkaarten en kosten moeten afzonderlijk worden gevalideerd."
+  },
+  "indexbewijs": {
+    "schema_version": 1,
+    "gegenereerd_op_utc": "2026-12-07T13:57:33.375902+00:00",
+    "bron": "gas_archiefformules_vergelijking.json",
+    "status": "INDEX_BEWIJS_GEEN_PRIJSVALIDATIE",
+    "voor_android_app": false,
+    "waarschuwing": "Indexregels zijn bronbewijs; niet automatisch bruikbaar voor jaarprijs of Android.",
+    "contracten": {
+      "ENGIE Flow Gas": {
+        "tariefmaand": "2026-12",
+        "status": "BRONREGELS_GEVONDEN_HANDMATIGE_CONTROLE",
+        "indexwaarde_gevalideerd": false,
+        "geschikt_voor_automatische_jaarprijs": false,
+        "index_bronregels": [
+          {
+            "pagina": 2,
+            "regel": 20,
+            "tekst": "naam \"ZTP Price Assessment Weekend\" voor weekenddagen tijdens Vlaanderen. Prijzen inclusief 6% btw. de maand van levering. De parameter ZTPDAM (Heren), uitgedrukt (7) Meer informatie over je betalingen vind je op"
+          },
+          {
+            "pagina": 2,
+            "regel": 24,
+            "tekst": "www.engie.be/nl/support/faq/factuur/betalingen. De waarde van ZTPDAM (Heren) van de lopende maand is pas gekend aan het einde van de maand. Ter informatie, de"
+          },
+          {
+            "pagina": 2,
+            "regel": 28,
+            "tekst": "weergegeven prijzen worden berekend op basis van de laatst gekende waarde van ZTPDAM (Heren) (November 2026: 89,4270 (9) De btw kan aangepast worden in functie van wettelijke wijzigingen."
+          },
+          {
+            "pagina": 2,
+            "regel": 31,
+            "tekst": "€/MWh). De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve"
+          },
+          {
+            "pagina": 2,
+            "regel": 33,
+            "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar)."
+          },
+          {
+            "pagina": 2,
+            "regel": 42,
+            "tekst": "Kosten voor herinneringen (eerste 3 gratis) 7,50 € Afname: 1,0535 + (0,1020 x ZTPDAM (Heren))"
+          }
+        ],
+        "waarde_bronregels": [
+          {
+            "pagina": 2,
+            "regel": 32,
+            "tekst": "€/MWh). De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar).",
+            "getallen_met_eenheid": [
+              "78,6723 €/MWh"
+            ]
+          },
+          {
+            "pagina": 2,
+            "regel": 33,
+            "tekst": "De historische waarden van ZTPDAM (Heren) zijn raadpleegbaar op (11) Tenzij anders bepaald in de voorwaarden, wordt de vaste engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie:",
+            "getallen_met_eenheid": [
+              "78,6723 €/MWh"
+            ]
+          },
+          {
+            "pagina": 2,
+            "regel": 34,
+            "tekst": "engie.be. vergoeding aangerekend pro rata het aantal effectieve De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ",
+            "getallen_met_eenheid": [
+              "78,6723 €/MWh"
+            ]
+          },
+          {
+            "pagina": 2,
+            "regel": 35,
+            "tekst": "De geschatte jaarlijkse parameter ZTPDAM (Heren) bedraagt leveringsdagen (per 365 dagen of per 366 dagen in een 78,6723 €/MWh voor deze maand volgens de Vlaamse schrikkeljaar). Nutsregulator methodologie: https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/energ ieprijzen-en-facturen/waaruit-bestaat-de-energieprijs-voor-elektricite",
+            "getallen_met_eenheid": [
+              "78,6723 €/MWh"
+            ]
+          }
+        ],
+        "geschatte_jaarparameter_eur_per_mwh": 78.6723,
+        "pdf_sha256": "e308772f5578e2d686713eeef2c76ed52bf320ca5a30fafea4e3b4053c744cc4",
+        "formule_uit_archief": {
+          "index": "ZTPDAM(HEREN)",
+          "factor": 0.102,
+          "toeslag": 1.0535
+        },
+        "reden": "Maandwaarde, jaarparameter, eenheden en definitie afzonderlijk controleren; geen automatische goedkeuring"
+      }
+    }
+  }
+}

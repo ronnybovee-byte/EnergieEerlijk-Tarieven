@@ -20,6 +20,14 @@ def fetch(url):
     r=requests.get(url,timeout=40); r.raise_for_status(); return r.text
 
 def lees_jaarparameter(inhoud, today):
+    if today.year >= 2027:
+        from tariefkaart_2027 import lees
+        kaart = lees(inhoud, "10667", today)
+        if kaart["indexnaam"] != "EPEXDAM":
+            raise ValueError("Verkeerde EPEXDAM-index")
+        # Bronparameter uit nieuwe Flow-kaart, uitdrukkelijk EUR/MWh.
+        # Geen contractprijs, geen mutatie van persoonlijke prijsformules.
+        return float(kaart["jaarparameter_eur_mwh"])
     with pdfplumber.open(io.BytesIO(inhoud)) as pdf:
         eerste = pdf.pages[0].extract_text() or ''
         maand = MAANDNAMEN[today.month-1]
@@ -42,9 +50,23 @@ def lees_jaarparameter(inhoud, today):
     print(f'Flow {today:%Y-%m}: afnamejaarparameter {v} EUR/MWh; vier jaarprijzen gevalideerd')
     return float(v)
 
+def lees_gasjaarparameter(inhoud, today):
+    from tariefkaart_2027 import lees
+    kaart = lees(inhoud, "10670", today)
+    if kaart["indexnaam"] != "ZTPDAM (Heren)":
+        raise ValueError("Verkeerde ZTPDAM-index")
+    # January 2027: independent check of the card against the VNR workbook.
+    # Other editions still need a genuine, formula-checked supplier PDF.
+    if today.strftime("%Y-%m") == "2027-01":
+        from vnr_jaarparameter_bewijs import controle_gas_jaarscenario
+        controle_gas_jaarscenario(kaart, "10670", today)
+    return float(kaart["jaarparameter_eur_mwh"])
+
 SCHEMA = {"schema":1,"eenheid":"EUR/MWh","status":"definitieve_volledige_maanden"}
 BRONNEN = {"EPEXDAM": ELEC_URL, "ZTPDAM_HEREN": GAS_URL,
-           "EPEXDAM_AFNAME_JAAR": "ENGIE Flow officiële tariefkaart (10667)"}
+           "EPEXDAM_AFNAME_JAAR": "ENGIE Flow officiële tariefkaart (10667)",
+           "ZTPDAM_HEREN_AFNAME_JAAR": "ENGIE Flow Gas officiële tariefkaart (10670)"}
+JAARBRONNEN = frozenset(("EPEXDAM_AFNAME_JAAR", "ZTPDAM_HEREN_AFNAME_JAAR"))
 
 def controleer_waarden(key, waarden, today):
     import math
@@ -53,11 +75,11 @@ def controleer_waarden(key, waarden, today):
     for month, value in waarden.items():
         if not re.fullmatch(r"20\d{2}-(0[1-9]|1[0-2])", month):
             raise ValueError("Ongeldige indexmaand")
-        if month > today.strftime("%Y-%m") or (key!="EPEXDAM_AFNAME_JAAR" and month==today.strftime("%Y-%m")):
+        if month > today.strftime("%Y-%m") or (key not in JAARBRONNEN and month==today.strftime("%Y-%m")):
             raise ValueError("Niet afgesloten indexmaand")
         if type(value) not in (int,float) or not math.isfinite(value) or not -1000<=value<=2000:
             raise ValueError("Ongeldige indexwaarde")
-        if key=="EPEXDAM_AFNAME_JAAR" and not 0<value<=1000:
+        if key in JAARBRONNEN and not 0<value<=1000:
             raise ValueError("Ongeldige jaarparameter")
         if key=="ZTPDAM_HEREN" and not 0<value<=1000:
             raise ValueError("Ongeldige gasindex")
@@ -77,6 +99,8 @@ def merge(today, path):
     ophalen={"EPEXDAM": lambda: parse(fetch(ELEC_URL),"epexdam",today),
              "ZTPDAM_HEREN": lambda: parse(fetch(GAS_URL),"ztpdam",today),
              "EPEXDAM_AFNAME_JAAR": lambda: {now:lees_jaarparameter(download_pdf("10667"),today)}}
+    if today.year >= 2027:
+        ophalen["ZTPDAM_HEREN_AFNAME_JAAR"] = lambda: {now: lees_gasjaarparameter(download_pdf("10670"), today)}
     status={}
     for key, op in ophalen.items():
         error=None
@@ -92,7 +116,7 @@ def merge(today, path):
         except Exception as exc:
             error=f"{type(exc).__name__}: {str(exc)[:240]}"
         beschikbaar=out.get(key,{}).get("maanden",{})
-        verwacht=now if key=="EPEXDAM_AFNAME_JAAR" else prev
+        verwacht=now if key in JAARBRONNEN else prev
         status[key]={"laatste_gevalideerde_maand":max(beschikbaar,default=None),
                      "verwachte_maand":verwacht,"beschikbaar":verwacht in beschikbaar,"fout":error}
         print(key,status[key])

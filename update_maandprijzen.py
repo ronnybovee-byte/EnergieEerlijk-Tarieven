@@ -169,7 +169,9 @@ def hoofdprogramma():
 
     nieuwe_prijzen = {}
     nieuwe_kosten = {}
+    nieuwe_groen = {}
     maandprijzen = {}
+    concepten_2027 = {}
 
     fouten = {}
     maandfouten = {}
@@ -179,12 +181,35 @@ def hoofdprogramma():
         print(f"Tariefkaart controleren: {product_id}")
         try:
             inhoud = download_pdf(product_id)
-            paginas = pdf_tekst(inhoud)
-            controleer_contract(paginas, product_id)
+            if TARIEFMAAND.year >= 2027:
+                from tariefkaart_2027 import uitgelezen_indicaties
+                concept = uitgelezen_indicaties(inhoud, product_id, TARIEFMAAND)
+                concepten_2027[product_id] = concept
+            else:
+                paginas = pdf_tekst(inhoud)
+                controleer_contract(paginas, product_id)
         except Exception as fout:
             fouten[product_id] = str(fout)
             maandfouten[product_id] = str(fout)
             print(f"NIET BESCHIKBAAR {product_id}: {fout}")
+            continue
+        if TARIEFMAAND.year >= 2027:
+            maand = concept["maandindicatie"]
+            if maand is not None:
+                maandprijzen[product_id] = {
+                    "tariefmaand": tariefmaand, "status": "tariefkaart_maandprijs",
+                    **{k: float(v) for k, v in maand.items()}
+                }
+            else:
+                maandfouten[product_id] = "Geen afzonderlijk bewezen maandindicatie"
+            try:
+                from jaarprijs_kostenbewijs_2027 import beoordeel
+                jaar = beoordeel(inhoud, product_id, TARIEFMAAND)
+                nieuwe_prijzen[product_id] = {veld: jaar[veld] for veld in VELDEN}
+                nieuwe_kosten[product_id] = (jaar["overige_kosten_eur_incl_btw"], jaar["overige_kosten_gevalideerd"])
+                nieuwe_groen[product_id] = jaar["groen_wkk_behandeling"]
+            except ValueError as exc:
+                fouten[product_id] = str(exc)
             continue
         try:
             maandprijs = lees_actuele_maandprijs(paginas[0], PRODUCTEN[product_id][0], TARIEFMAAND)
@@ -223,9 +248,10 @@ def hoofdprogramma():
         "maandprijzen_gecontroleerd": sorted(maandprijzen),
         "jaarcontracten_gecontroleerd": sorted(nieuwe_prijzen),
         "maandblokkades": maandfouten, "jaarblokkades": fouten,
-        "csv_vernieuwd_mogelijk": not fouten and len(nieuwe_prijzen)==14
+        "csv_vernieuwd_mogelijk": not fouten and len(nieuwe_prijzen)==14,
+        "concepten_2027": concepten_2027
     }
-    Path("elektriciteit_workflow_status.json").write_text(json.dumps(melding, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    Path("elektriciteit_workflow_status.json").write_text(json.dumps(melding, ensure_ascii=False, indent=2, default=str)+"\n", encoding="utf-8")
     print(f"Maandprijzen {len(maandprijzen)}/14; jaarscenario's {len(nieuwe_prijzen)}/14")
     if fouten or len(nieuwe_prijzen)!=14:
         print("CSV volledig behouden met oorspronkelijke tariefmaand; geen gemengde maand.")
@@ -252,6 +278,10 @@ def hoofdprogramma():
                     f"WIJZIGING {product_id} {veld}: "
                     f"{oude_tekst} -> {nieuwe_waarde}"
                 )
+
+        if product_id in nieuwe_groen and product.get("groen_wkk_behandeling") != nieuwe_groen[product_id]:
+            product["groen_wkk_behandeling"] = nieuwe_groen[product_id]
+            wijzigingen += 1
 
         if product.get("tariefmaand") != tariefmaand:
             product["tariefmaand"] = tariefmaand

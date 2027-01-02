@@ -298,30 +298,11 @@ def lees_actuele_maandprijs(tekst, contract, tariefmaand, gas=False):
     if not (re.search(rf"\b{maandnaam}\s+{jaar}\b", tekst, re.I) or
             (contract == "Energy Knights" and re.search(rf"(?im)^Tariefkaart {tariefmaand:%Y-%m}\s*$", tekst))):
         return None
-    # OCTA+: gepubliceerde tariefkaartprijs, niet definitieve maandindex.
-    if contract == "OCTA+" or (gas and contract == "OCTA+ Boost Flex Gas"):
-        if "OCTA+" not in tekst:
-            return None
-        rij = {"tariefmaand": tariefmaand.strftime("%Y-%m"), "status": "tariefkaart_maandprijs"}
-        patronen_octa = {"gas_ct": r"^Gasprijs\s*\(c€/kWh\)\s+(\d+,\d+)"} if gas else {
-            "dag_ct": r"^Tweevoudige meter\s*-\s*Piekuren\s+(\d+,\d+)",
-            "nacht_ct": r"^Tweevoudige meter\s*-\s*Daluren\s+(\d+,\d+)"}
-        for veld, patroon in patronen_octa.items():
-            treffers = re.findall(patroon, tekst, re.I | re.M)
-            if len(treffers) != 1:
-                return None
-            rij[veld] = float(bedrag(treffers[0]))
-        return rij
-    if not gas and contract == "Energy Knights":
-        if "Energy Knights" not in tekst:
-            return None
-        rij = {"tariefmaand": tariefmaand.strftime("%Y-%m"), "status": "tariefkaart_maandprijs"}
-        for veld, label in (("dag_ct", "dag"), ("nacht_ct", "nacht")):
-            treffers = re.findall(rf"^Verbruik {label} \(c€/kWh\)\s+(\d+,\d+)", tekst, re.I | re.M)
-            if len(treffers) != 1:
-                return None
-            rij[veld] = float(bedrag(treffers[0]))
-        return rij
+    # Deze historische PDF-indeling heeft op pagina 1 een V-test-jaarraming,
+    # geen afzonderlijke maandprijs. De bestaande jaarparser blijft ongewijzigd.
+    if contract == "OCTA+" or (gas and contract == "OCTA+ Boost Flex Gas") or (
+            not gas and contract == "Energy Knights"):
+        return None
     # Afzonderlijke maandprijs, niet de V-test-jaarschatting.
     if gas and contract in ("TotalEnergies myEssential Variabel Gas", "Ecofix Flexy Online"):
         if contract.startswith("TotalEnergies"):

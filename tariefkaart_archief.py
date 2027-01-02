@@ -62,15 +62,18 @@ def unieke_pdf(html, url):
     return objects.pop()
 
 def controle_hash(data, sha):
-    if not data.startswith(b"%PDF-") or hashlib.sha256(data).hexdigest()!=sha:
+    if not data.startswith((b"%PDF-", b"\xef\xbb\xbf%PDF-")) or hashlib.sha256(data).hexdigest()!=sha:
         raise ValueError("Archief-PDF of SHA256 ongeldig")
     return data
 
-@lru_cache(maxsize=1)
-def archief_html():
-    return ophalen(ARCHIEF,5_000_000).decode("utf-8")
+@lru_cache(maxsize=2)
+def archief_html(energie="Elektriciteit"):
+    if energie not in ("Elektriciteit", "Gas"):
+        raise ValueError("Onbekend archieftype")
+    return ophalen(ARCHIEF.replace("energie=Elektriciteit", "energie="+energie),5_000_000).decode("utf-8")
 
 def download_archief(pid, maand):
-    detail=unieke_detail(archief_html(),pid,maand)
+    energie = "Gas" if pid in {"10670", "17136", "18423", "15047", "15635"} else "Elektriciteit"
+    detail=unieke_detail(archief_html(energie),pid,maand)
     sha=unieke_pdf(ophalen(detail,2_000_000).decode("utf-8"),detail)
     return controle_hash(ophalen("https://"+HOST+"/tariefkaartarchief?pdf="+sha+"&ruw=1",15_000_000),sha)
