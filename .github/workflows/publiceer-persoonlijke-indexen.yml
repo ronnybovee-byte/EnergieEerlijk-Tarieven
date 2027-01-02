@@ -2,7 +2,7 @@ name: Publiceer persoonlijke indexen
 on:
   workflow_dispatch:
   schedule:
-    - cron: '45 8 1-10 * *'
+    - cron: '45 8 6 * *'
   workflow_run:
     workflows:
       - Maandprijzen automatisch bijwerken

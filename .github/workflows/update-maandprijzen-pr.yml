@@ -3,7 +3,7 @@ name: Maandprijzen automatisch bijwerken
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 7 1-10 * *'
+    - cron: '30 7 6 * *'
 
 permissions:
   contents: write

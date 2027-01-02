@@ -4,7 +4,7 @@ name: Controle gastariefkaarten
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 10 1-10 * *"
+    - cron: "0 8 7 * *"
 
 permissions:
   contents: write
@@ -37,6 +37,7 @@ jobs:
           python -m pip install requests pdfplumber pymupdf pytesseract pillow beautifulsoup4
 
       - name: Bewaar eventueel eerder vrijgegeven persoonlijke gasbron
+        id: bronhistoriek
         run: python gas_workflow_status.py
 
       - name: Gastariefkaarten controleren
@@ -47,6 +48,7 @@ jobs:
         run: python zoek_nieuwe_gaskaarten.py
 
       - name: Gevonden gasarchiefkaarten controleren
+        id: gasmaandprijzen
         run: python controle_gas_archiefkandidaten.py
 
       - name: Gasprijsformules uit archief vergelijken
@@ -115,6 +117,7 @@ jobs:
           PY
 
       - name: Gevalideerde gasformules publiceren
+        id: publicatie
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"     
@@ -137,3 +140,31 @@ jobs:
         run: |
           set -o pipefail
           python gas_workflow_status.py --controle | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Een latere bronfout mag de reeds gevalideerde onafhankelijke
+      # maandprijzen of de eerder goedgekeurde bronhistoriek niet tegenhouden.
+      - name: Behoud onafhankelijke publicatie van gasmaandprijzen en bronhistoriek
+        if: ${{ failure() && steps.publicatie.outcome == 'skipped' && (steps.gasmaandprijzen.outcome == 'success' || steps.bronhistoriek.outcome == 'success') }}
+        env:
+          GASMAANDPRIJZEN_OK: ${{ steps.gasmaandprijzen.outcome == 'success' }}
+          BRONHISTORIEK_OK: ${{ steps.bronhistoriek.outcome == 'success' }}
+        run: |
+          paths=()
+          if [ "$GASMAANDPRIJZEN_OK" = "true" ] && [ -f actuele_gasmaandtarieven.json ]; then
+            paths+=(actuele_gasmaandtarieven.json)
+          fi
+          if [ "$BRONHISTORIEK_OK" = "true" ] && [ -f gas_laatst_gevalideerde_bronnen.json ]; then
+            paths+=(gas_laatst_gevalideerde_bronnen.json)
+          fi
+          if [ "${#paths[@]}" -eq 0 ]; then exit 0; fi
+          git add -- "${paths[@]}"
+          if git diff --cached --quiet -- "${paths[@]}"; then
+            echo "Geen nieuwe gevalideerde brongegevens; bestaande cache behouden."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --only -m "Publiceer onafhankelijke gasmaandprijzen en bronhistoriek" -- "${paths[@]}"
+          # Fast-forward only: bij een externe wijziging veilig stoppen, nooit forceren.
+          git push origin HEAD:main
+          echo "::warning::Gevalideerde gegevens gepubliceerd; de latere gascontrole is nog mislukt."
