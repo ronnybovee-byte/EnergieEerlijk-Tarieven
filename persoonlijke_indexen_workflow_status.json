@@ -16,5 +16,11 @@
     "verwachte_maand": "2027-01",
     "beschikbaar": false,
     "fout": "ValueError: Geen unieke archiefkaart 10667 2027-01"
+  },
+  "ZTPDAM_HEREN_AFNAME_JAAR": {
+    "laatste_gevalideerde_maand": null,
+    "verwachte_maand": "2027-01",
+    "beschikbaar": false,
+    "fout": "ValueError: Geen unieke archiefkaart 10670 2027-01"
   }
 }
